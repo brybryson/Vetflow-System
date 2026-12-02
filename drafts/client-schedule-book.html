@@ -1,0 +1,337 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#005c55",
+                        "primary-container": "#0f766e",
+                        "on-primary": "#ffffff",
+                        "secondary": "#855300",
+                        "secondary-container": "#fea619",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#3e4947",
+                        "outline": "#6e7977",
+                        "outline-variant": "#bdc9c6",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#cfeacd",
+                        "on-tertiary-fixed": "#0a200e"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-desktop": "48px"
+                    }
+                }
+            }
+        }
+    }catch(_e){}</script><link data-snapdom="injected-import" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"></head><body class="bg-surface text-on-surface overflow-x-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col py-8 h-screen w-64 fixed left-0 top-0 bg-surface border-r border-outline-variant z-40 sidebar-transition" id="sidebar">
+<div class="px-6 mb-10 flex items-center justify-between">
+<div class="sidebar-header-text flex items-center gap-3">
+<img alt="VetFlow Logo" class="w-10 h-10 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLsK5G-9YmpNrIB8yvgu_hYDI6_Ed2SUwonuxep5klejKbCCnmMfxfuiWsz-szgy95CkeHZ0U_l07FvlGR4a0jZmSbswiaU5DwWSyVngSIzl9cQtV_QMbWKTi0N0m-VfUvfKAGhB2WGuBHz5OZFXLfCMBA2zwx58R6APgVklDM-Vac_5Gxb-m7AftTepAiT-n4Jk3hNZd_l657ncNpyh5E9w5EQC2d5QtUa8YnXg3Fird1rdSTWZ_I0FFXk">
+<div class="sidebar-header-text">
+<h1 class="font-bold text-2xl text-primary tracking-tight">VetFlow</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant opacity-60">Clinical Suite</p>
+</div>
+</div>
+<button class="p-2 hover:bg-surface-variant/50 rounded-lg transition-colors" onclick="toggleSidebar()">
+<span class="material-symbols-outlined" id="collapse-icon">menu_open</span>
+</button>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="nav-item flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/30 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3">home</span>
+<span class="nav-text font-semibold text-sm">Dashboard</span>
+</a>
+<a class="nav-item flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/30 transition-all" href="#">
+<span class="material-symbols-outlined mr-3">pets</span>
+<span class="nav-text font-semibold text-sm">My Pets</span>
+</a>
+<a class="nav-item flex items-center px-4 py-3 rounded-xl text-primary bg-primary/10 transition-all" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: &quot;FILL&quot; 1;">calendar_month</span>
+<span class="nav-text font-bold text-sm">Bookings</span>
+</a>
+<a class="nav-item flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/30 transition-all" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="nav-text font-semibold text-sm">Medical Records</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1 pt-6 border-t border-outline-variant/30">
+<a class="nav-item flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/30 transition-all" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="nav-text font-semibold text-sm">Settings</span>
+</a>
+<a class="nav-item flex items-center px-4 py-3 rounded-xl text-error hover:bg-error/10 transition-all" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+<span class="nav-text font-semibold text-sm">Logout</span>
+</a>
+<div class="pt-4">
+<button class="w-full py-3 px-2 bg-error text-on-error rounded-xl font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition-all shadow-lg shadow-error/20 overflow-hidden">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+<span class="emergency-text whitespace-nowrap">EMERGENCY CARE</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- -->
+<main class="relative min-h-screen pb-20 md:ml-64 px-4 md:px-margin-desktop main-transition pt-12" id="main-content">
+<div class="fixed inset-0 pointer-events-none fluid-bg z-0"></div>
+<div class="relative z-10 max-w-6xl mx-auto">
+<!-- Page Header -->
+<div class="mb-12">
+<h2 class="text-5xl font-black text-on-surface tracking-tight mb-3">Book Appointment</h2>
+<p class="text-xl text-on-surface-variant font-medium">Efficient clinical intake for your pet's wellness.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Redesigned Booking Flow -->
+<div class="lg:col-span-8 space-y-10">
+<!-- Step 1: Select Patient -->
+<section class="step-indicator" id="step-1">
+<div class="flex items-center justify-between mb-8 relative z-10">
+<div class="flex items-center gap-4">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-lg shadow-lg shadow-primary/20">1</span>
+<h3 class="text-2xl font-bold text-on-surface">Select Patient</h3>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary font-bold text-sm hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> Add New Pet
+                        </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 relative z-10">
+<!-- Pet 1 -->
+<button class="pet-card group bg-surface-container-lowest border border-outline-variant/50 p-4 rounded-[2rem] text-left transition-all hover:border-primary hover:shadow-xl ring-2 ring-transparent ring-offset-2" onclick="selectPet('Bailey', 'Golden Retriever', 'https://lh3.googleusercontent.com/aida-public/AB6AXuDop67HyqIDgq9g_xNQEpMrzE57qhs9yW90MuZBI5mMMalLzknx0vqxKNr4k0Jjww0H08TKMC-ES4mDqsZuch0CJSEECcjn-oElZIs2mfMMwq2qPygJKBKJTLw6MFl6JVNHvdWCwIpoonGYr03S00NGe-28o1q2AuxATM6OaxSBJDT8f777wHPI9yf6UV6VCdq5DvQGEk_bhgDImlrH9Sg_JAi86LKCac2Tn0y-WioDWkPqzuav6VFccfObbZLkq1j3Nb4qCzlr6i4')">
+<div class="relative overflow-hidden rounded-3xl mb-4">
+<img alt="Bailey" class="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDop67HyqIDgq9g_xNQEpMrzE57qhs9yW90MuZBI5mMMalLzknx0vqxKNr4k0Jjww0H08TKMC-ES4mDqsZuch0CJSEECcjn-oElZIs2mfMMwq2qPygJKBKJTLw6MFl6JVNHvdWCwIpoonGYr03S00NGe-28o1q2AuxATM6OaxSBJDT8f777wHPI9yf6UV6VCdq5DvQGEk_bhgDImlrH9Sg_JAi86LKCac2Tn0y-WioDWkPqzuav6VFccfObbZLkq1j3Nb4qCzlr6i4">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">check_circle</span>
+</div>
+</div>
+<div class="px-2">
+<p class="font-bold text-lg">Bailey</p>
+<p class="text-sm font-medium text-on-surface">Golden Retriever</p>
+</div>
+</button>
+<!-- Pet 2 -->
+<button class="pet-card group bg-surface-container-lowest border border-outline-variant/50 p-4 rounded-[2rem] text-left transition-all hover:border-primary hover:shadow-xl" onclick="selectPet('Luna', 'Ragdoll', 'https://lh3.googleusercontent.com/aida-public/AB6AXuC5153eHzhAVPvlRNKqcweNaQwtZMQCp5bhOwV6ClytR9s_SlKmBmBXrWCqd0HECjOPULc89RumrGjlN0BAFfu40gUeDgpHt_p0sG_JmyNqJdVQsH_PFYIzDJG1QrYc92XnIOJLJm2uivb6N20V1fCdoDRqEAXMXR8IbRMDUqR1HI-lPc5O_p1U5uYB09eVkSwYHcM2rX95BcLXhtftE2q_Pgt423LvYmGJzpXhG32BNqfM0HlP_x0t8_FYIJZN2Pu1XTtmyqPOBls')">
+<div class="relative overflow-hidden rounded-3xl mb-4">
+<img alt="Luna" class="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5153eHzhAVPvlRNKqcweNaQwtZMQCp5bhOwV6ClytR9s_SlKmBmBXrWCqd0HECjOPULc89RumrGjlN0BAFfu40gUeDgpHt_p0sG_JmyNqJdVQsH_PFYIzDJG1QrYc92XnIOJLJm2uivb6N20V1fCdoDRqEAXMXR8IbRMDUqR1HI-lPc5O_p1U5uYB09eVkSwYHcM2rX95BcLXhtftE2q_Pgt423LvYmGJzpXhG32BNqfM0HlP_x0t8_FYIJZN2Pu1XTtmyqPOBls">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">check_circle</span>
+</div>
+</div>
+<div class="px-2">
+<p class="font-bold text-lg">Luna</p>
+<p class="text-sm font-medium text-on-surface">Ragdoll Cat</p>
+</div>
+</button>
+<!-- Pet 3 -->
+<button class="pet-card group bg-surface-container-lowest border border-outline-variant/50 p-4 rounded-[2rem] text-left transition-all hover:border-primary hover:shadow-xl" onclick="selectPet('Cooper', 'Beagle', 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvdsrtJf-Pag9Jg_akFEW-7o_81QBFzEKm9-igPXJZZvsryYKB_3Ab3xCJ6XJTW5S2DG9NeJj5FAL_Ctn62haADdcHNfZ4XcRipjYdBIZnrC8aeYnIrBxW4mIq2qTpitp4l1rJlN-jNAG7whthrjnDgg1Tlu4mcMJWsTgvYDXKYBzjC_8f_R4GZybLGESGrtUJtxKiM8FuhlCGHEoYEiuh9tAYccCotofl4veZnTYQLNqfFi0Xuk6FTJNq2Q_B7eWS6C9e46jfr4w')">
+<div class="relative overflow-hidden rounded-3xl mb-4">
+<img alt="Cooper" class="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvdsrtJf-Pag9Jg_akFEW-7o_81QBFzEKm9-igPXJZZvsryYKB_3Ab3xCJ6XJTW5S2DG9NeJj5FAL_Ctn62haADdcHNfZ4XcRipjYdBIZnrC8aeYnIrBxW4mIq2qTpitp4l1rJlN-jNAG7whthrjnDgg1Tlu4mcMJWsTgvYDXKYBzjC_8f_R4GZybLGESGrtUJtxKiM8FuhlCGHEoYEiuh9tAYccCotofl4veZnTYQLNqfFi0Xuk6FTJNq2Q_B7eWS6C9e46jfr4w">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">check_circle</span>
+</div>
+</div>
+<div class="px-2">
+<p class="font-bold text-lg">Cooper</p>
+<p class="text-sm font-medium text-on-surface">Beagle</p>
+</div>
+</button>
+</div>
+</section>
+<!-- Step 2-->
+<section class="step-indicator" id="step-2">
+<div class="flex items-center gap-4 mb-8 relative z-10">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-lg shadow-lg shadow-primary/20">2</span>
+<h3 class="text-2xl font-bold text-on-surface">Reason for Visit</h3>
+</div>
+<div class="space-y-8 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="service-option group cursor-pointer p-6 rounded-3xl border border-outline-variant/30 bg-surface-container-lowest hover:border-primary hover:shadow-lg transition-all flex flex-col h-full" onclick="selectService('General Consultation', '$85', '45 min')"><div class="flex items-start justify-between mb-4"><div class="w-12 h-12 rounded-2xl bg-primary/5 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors"><span class="material-symbols-outlined text-3xl">medical_services</span></div><span class="text-xl font-black text-primary">$85</span></div><h4 class="font-bold text-lg mb-2">General Consultation</h4><p class="text-sm text-on-surface-variant/80 leading-relaxed flex-1">Sick pet, lethargy, vomiting, or limping assessments.</p><div class="mt-6 flex items-center text-[10px] font-black text-primary/60 tracking-widest uppercase"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 45 MIN</div></div><div class="service-option group cursor-pointer p-6 rounded-3xl border border-outline-variant/30 bg-surface-container-lowest hover:border-primary hover:shadow-lg transition-all flex flex-col h-full" onclick="selectService('Preventative Care', '$65', '30 min')"><div class="flex items-start justify-between mb-4"><div class="w-12 h-12 rounded-2xl bg-primary/5 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors"><span class="material-symbols-outlined text-3xl">vaccines</span></div><span class="text-xl font-black text-primary">$65</span></div><h4 class="font-bold text-lg mb-2">Preventative Care</h4><p class="text-sm text-on-surface-variant/80 leading-relaxed flex-1">Vaccinations, deworming, and heartworm prevention.</p><div class="mt-6 flex items-center text-[10px] font-black text-primary/60 tracking-widest uppercase"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 30 MIN</div></div><div class="service-option group cursor-pointer p-6 rounded-3xl border border-outline-variant/30 bg-surface-container-lowest hover:border-primary hover:shadow-lg transition-all flex flex-col h-full" onclick="selectService('Vaccinations &amp; Wellness', '$55', '30 min')"><div class="flex items-start justify-between mb-4"><div class="w-12 h-12 rounded-2xl bg-primary/5 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors"><span class="material-symbols-outlined text-3xl">vaccines</span></div><span class="text-xl font-black text-primary">$55</span></div><h4 class="font-bold text-lg mb-2">Vaccinations &amp; Wellness</h4><p class="text-sm text-on-surface-variant/80 leading-relaxed flex-1">Annual check-ups, core vaccinations, and nutritional counseling.</p><div class="mt-6 flex items-center text-[10px] font-black text-primary/60 tracking-widest uppercase"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 30 MIN</div></div><div class="service-option group cursor-pointer p-6 rounded-3xl border border-outline-variant/30 bg-surface-container-lowest hover:border-primary hover:shadow-lg transition-all flex flex-col h-full" onclick="selectService('Dental Care', '$120', '60 min')"><div class="flex items-start justify-between mb-4"><div class="w-12 h-12 rounded-2xl bg-primary/5 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors"><span class="material-symbols-outlined text-3xl">dentistry</span></div><span class="text-xl font-black text-primary">$120</span></div><h4 class="font-bold text-lg mb-2">Dental Care</h4><p class="text-sm text-on-surface-variant/80 leading-relaxed flex-1">Professional cleaning, extractions, and oral health assessments.</p><div class="mt-6 flex items-center text-[10px] font-black text-primary/60 tracking-widest uppercase"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 60 MIN</div></div></div>
+<div class="bg-surface-container-lowest p-8 rounded-[2.5rem] border border-outline-variant/40">
+<label class="flex items-center justify-between text-sm font-bold mb-4">
+<span class="text-lg">Additional Notes</span>
+<span class="text-[10px] bg-error/10 text-error px-3 py-1 rounded-full uppercase tracking-tighter">Required</span>
+</label>
+<textarea class="w-full bg-surface border-none ring-1 ring-outline-variant/30 rounded-2xl p-4 text-sm focus:ring-2 focus:ring-primary min-h-[120px] transition-all" placeholder="Describe symptoms or concerns in detail..." required=""></textarea>
+</div>
+</div>
+</section>
+<!-- Step 3: Date & Time -->
+<section class="step-indicator last" id="step-3">
+<div class="flex items-center gap-4 mb-8 relative z-10">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-lg shadow-lg shadow-primary/20">3</span>
+<h3 class="text-2xl font-bold text-on-surface">Select Date &amp; Time</h3>
+</div>
+<div class="flex flex-col gap-8 relative z-10"><div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Compact Clinical Calendar -->
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/40">
+<div class="flex justify-between items-center mb-6">
+<div>
+<span class="text-[10px] font-black text-primary uppercase tracking-widest mb-1 block">July 2026</span>
+<h4 class="text-lg font-bold">Clinical Calendar</h4>
+</div>
+<div class="flex gap-2">
+<button class="p-1.5 hover:bg-primary/10 rounded-lg transition-colors border border-outline-variant/20"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="p-1.5 hover:bg-primary/10 rounded-lg transition-colors border border-outline-variant/20"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-[10px] font-black text-on-surface-variant/40 mb-4 tracking-tighter">
+<span class="">S</span><span class="">M</span><span class="">T</span><span class="">W</span><span class="">T</span><span class="">F</span><span class="">S</span>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<div class="aspect-square flex items-center justify-center text-xs opacity-20">28</div>
+<div class="aspect-square flex items-center justify-center text-xs opacity-20">29</div>
+<div class="aspect-square flex items-center justify-center text-xs opacity-20">30</div>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">1</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">2</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">3</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">4</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">5</button>
+<button class="aspect-square rounded-xl bg-primary text-on-primary font-bold shadow-lg text-xs">6</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">7</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">8</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">9</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">10</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">11</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">12</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">13</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">14</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">15</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">16</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">17</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">18</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">19</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">20</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">21</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">22</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">23</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">24</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">25</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">26</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">27</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">28</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">29</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">30</button>
+<button class="aspect-square rounded-xl hover:bg-primary/10 text-xs font-semibold transition-all">31</button>
+<div class="aspect-square flex items-center justify-center text-xs opacity-20">1</div>
+</div>
+</div>
+<!-- Scrollable Time Selection -->
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/40 flex flex-col">
+<div class="mb-4">
+<span class="text-[10px] font-black text-primary uppercase tracking-widest mb-1 block">Monday, July 6</span>
+<h4 class="text-lg font-bold">Available Times</h4>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 space-y-2 max-h-[280px] custom-scrollbar">
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">08:00 AM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">08:30 AM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">09:00 AM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">09:30 AM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl bg-primary-container text-white text-sm font-bold shadow-md text-left flex justify-between items-center">10:00 AM <span class="text-[10px] opacity-80">SELECTED</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">10:30 AM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">11:00 AM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">11:30 AM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">12:00 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">01:00 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">01:30 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">02:00 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">02:30 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">03:00 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">03:30 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">04:00 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+<button class="w-full py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-bold hover:border-primary hover:bg-primary/5 transition-all text-left flex justify-between items-center">04:30 PM <span class="text-[10px] opacity-50">30 MIN</span></button>
+</div>
+</div>
+</div></div>
+</section>
+</div>
+<!-- Right Sidebar: Summary -->
+<div class="lg:col-span-4 sticky top-12">
+<div class="glass-card rounded-[3rem] p-10 shadow-2xl shadow-primary/10 border-primary/10 overflow-hidden relative"><div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/5 rounded-full pointer-events-none"></div><div class="absolute -bottom-12 -left-12 w-32 h-32 bg-secondary/5 rounded-full pointer-events-none"></div><div class="flex justify-between items-center mb-8"><h3 class="text-2xl font-black tracking-tight text-on-surface">Review</h3><span class="text-[10px] font-black text-primary px-3 py-1.5 bg-primary/10 rounded-full uppercase tracking-widest">Draft</span></div><div class="space-y-8 relative z-10"><div class="flex items-center gap-4 p-4 rounded-3xl bg-white/80 border border-white shadow-sm"><img alt="Patient" class="w-16 h-16 rounded-2xl object-cover shadow-md ring-2 ring-white" id="summary-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDop67HyqIDgq9g_xNQEpMrzE57qhs9yW90MuZBI5mMMalLzknx0vqxKNr4k0Jjww0H08TKMC-ES4mDqsZuch0CJSEECcjn-oElZIs2mfMMwq2qPygJKBKJTLw6MFl6JVNHvdWCwIpoonGYr03S00NGe-28o1q2AuxATM6OaxSBJDT8f777wHPI9yf6UV6VCdq5DvQGEk_bhgDImlrH9Sg_JAi86LKCac2Tn0y-WioDWkPqzuav6VFccfObbZLkq1j3Nb4qCzlr6i4"><div><p class="text-[10px] font-black text-primary/60 uppercase tracking-widest mb-0.5">Patient</p><p class="font-bold text-lg leading-none" id="sum-pet">Bailey</p><p class="text-xs text-on-surface-variant mt-1" id="sum-breed">Golden Retriever</p></div></div><div class="space-y-6"><div class="flex justify-between items-start px-1"><div class="flex-1"><p class="text-[10px] font-black text-primary/60 uppercase tracking-widest mb-1">Service</p><p class="font-bold text-base leading-tight" id="sum-service">General Consultation</p><div class="flex items-center gap-1.5 mt-2"><span class="material-symbols-outlined text-sm text-primary">schedule</span><span class="text-xs font-bold text-on-surface-variant" id="sum-duration">45 min</span></div></div><div class="text-right"><p class="text-2xl font-black text-primary" id="sum-price">$85</p><p class="text-[10px] font-bold text-on-surface-variant/40 uppercase">Fee</p></div></div><div class="p-5 bg-primary/5 rounded-[2rem] border border-primary/10"><p class="text-[10px] font-black text-primary/60 uppercase tracking-widest mb-3">Schedule</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-white text-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-xl">calendar_today</span></div><div><p class="text-sm font-bold text-on-surface" id="sum-date">Monday, July 6, 2026</p><p class="text-xs font-bold text-primary" id="sum-time">at 10:00 AM</p></div></div></div></div><div class="pt-4"><button class="w-full py-4 bg-primary text-on-primary rounded-2xl font-bold text-base shadow-xl shadow-primary/20 hover:bg-primary-container transition-all active:scale-[0.98] flex items-center justify-center gap-3 group" onclick="confirmBooking"><span class="">Confirm Appointment</span><span class="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">arrow_forward</span></button><p class="text-center mt-6 text-[10px] font-bold text-on-surface-variant/40 leading-relaxed px-4">BY CONFIRMING, YOU AGREE TO OUR <a class="text-primary underline" href="#">24H CANCELLATION POLICY</a>.</p></div></div></div>
+<div class="mt-8 bg-tertiary-fixed text-on-tertiary-fixed p-5 rounded-[2rem] flex items-center gap-4 border border-tertiary-fixed/30 shadow-lg shadow-tertiary-fixed/10">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: &quot;FILL&quot; 1;">verified</span>
+</div>
+<p class="text-xs font-bold leading-snug">Dr. Sarah Jenkins is reserved for your visit.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full py-12 mt-12 border-t border-outline-variant/30 bg-white relative z-10 md:pl-64 main-transition" id="footer">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-6 md:mb-0 text-center md:text-left">
+<span class="text-2xl font-black text-primary tracking-tighter">VetFlow</span>
+<p class="text-[10px] font-bold text-on-surface-variant mt-2 opacity-50 uppercase tracking-widest">© 2024 VetFlow Clinical Systems. HIPAA Secured.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-xs font-bold text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="text-xs font-bold text-on-surface-variant hover:text-primary transition-colors" href="#">Service Terms</a>
+<a class="text-xs font-bold text-on-surface-variant hover:text-primary transition-colors" href="#">Clinical Support</a>
+</div>
+</div>
+</footer>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const main = document.getElementById('main-content');
+        const footer = document.getElementById('footer');
+        const icon = document.getElementById('collapse-icon');
+
+        sidebar.classList.toggle('sidebar-collapsed');
+
+        if (sidebar.classList.contains('sidebar-collapsed')) {
+            main.style.marginLeft = '80px';
+            footer.style.paddingLeft = '80px';
+            icon.innerText = 'menu';
+        } else {
+            main.style.marginLeft = '256px';
+            footer.style.paddingLeft = '256px';
+            icon.innerText = 'menu_open';
+        }
+    }
+
+    function selectPet(name, breed, img) {
+        document.getElementById('sum-pet').innerText = name;
+        document.getElementById('sum-breed').innerText = breed;
+        document.getElementById('summary-img').src = img;
+
+        const cards = document.querySelectorAll('.pet-card');
+        cards.forEach(card => {
+            if(card.querySelector('p.font-bold').innerText === name) {
+                card.classList.add('border-primary', 'ring-primary', 'shadow-xl');
+                card.classList.remove('border-outline-variant/50');
+            } else {
+                card.classList.remove('border-primary', 'ring-primary', 'shadow-xl');
+                card.classList.add('border-outline-variant/50');
+            }
+        });
+    }
+
+    function selectService(name, price, duration) {
+        document.getElementById('sum-service').innerText = name;
+        document.getElementById('sum-price').innerText = price;
+        document.getElementById('sum-duration').innerText = duration;
+
+        const options = document.querySelectorAll('.service-option');
+        options.forEach(opt => {
+            if(opt.querySelector('h4').innerText === name) {
+                opt.classList.add('border-primary', 'bg-primary/5', 'shadow-lg');
+                opt.classList.remove('border-outline-variant/40');
+            } else {
+                opt.classList.remove('border-primary', 'bg-primary/5', 'shadow-lg');
+                opt.classList.add('border-outline-variant/40');
+            }
+        });
+    }
+
+    function selectTime(time) {
+        document.getElementById('sum-time').innerText = 'at ' + time</script>
+
+</body></html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "surface-container-highest": "#e0e3e5",
+                            "background": "#f7f9fb",
+                            "on-tertiary-fixed": "#0a200e",
+                            "on-surface-variant": "#3e4947",
+                            "tertiary": "#405741",
+                            "on-primary-fixed": "#00201d",
+                            "secondary-fixed-dim": "#ffb95f",
+                            "surface-container-lowest": "#ffffff",
+                            "inverse-on-surface": "#eff1f3",
+                            "tertiary-fixed": "#cfeacd",
+                            "on-primary-container": "#a3faef",
+                            "on-surface": "#191c1e",
+                            "on-secondary-container": "#684000",
+                            "on-error-container": "#93000a",
+                            "inverse-primary": "#80d5cb",
+                            "surface-container": "#eceef0",
+                            "inverse-surface": "#2d3133",
+                            "surface-container-high": "#e6e8ea",
+                            "on-primary-fixed-variant": "#00504a",
+                            "on-tertiary-container": "#d6f1d4",
+                            "surface-container-low": "#f2f4f6",
+                            "surface-dim": "#d8dadc",
+                            "tertiary-fixed-dim": "#b3cdb2",
+                            "primary-fixed-dim": "#80d5cb",
+                            "on-primary": "#ffffff",
+                            "secondary": "#855300",
+                            "on-secondary-fixed": "#2a1700",
+                            "on-tertiary-fixed-variant": "#364c37",
+                            "error": "#ba1a1a",
+                            "surface": "#f7f9fb",
+                            "secondary-fixed": "#ffddb8",
+                            "on-secondary-fixed-variant": "#653e00",
+                            "surface-variant": "#e0e3e5",
+                            "surface-tint": "#006a63",
+                            "on-background": "#191c1e",
+                            "on-error": "#ffffff",
+                            "primary-container": "#0f766e",
+                            "secondary-container": "#fea619",
+                            "outline": "#6e7977",
+                            "primary-fixed": "#9cf2e8",
+                            "error-container": "#ffdad6",
+                            "primary": "#005c55",
+                            "surface-bright": "#f7f9fb",
+                            "on-tertiary": "#ffffff",
+                            "outline-variant": "#bdc9c6",
+                            "tertiary-container": "#586f58",
+                            "on-secondary": "#ffffff"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "margin-desktop": "48px",
+                            "gutter": "24px",
+                            "margin-mobile": "16px",
+                            "unit": "8px",
+                            "container-max": "1280px"
+                        },
+                        "fontFamily": {
+                            "headline-xl": ["Geist"],
+                            "label-sm": ["Geist"],
+                            "label-md": ["Geist"],
+                            "headline-xl-mobile": ["Geist"],
+                            "body-md": ["Geist"],
+                            "headline-md": ["Geist"],
+                            "body-lg": ["Geist"],
+                            "headline-lg": ["Geist"]
+                        },
+                        "fontSize": {
+                            "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                            "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                        }
+                    },
+                },
+            }
+        } catch (_e) {}
+    </script>
+<style>
+        .soft-elevation {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 10px -2px rgba(0, 0, 0, 0.03);
+        }
+        .refined-border {
+            border: 1px solid rgba(189, 201, 198, 0.2);
+        }
+        .organic-bg {
+            background-color: #f7f9fb;
+            background-image: radial-gradient(at 0% 0%, rgba(0, 92, 85, 0.03) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(254, 166, 25, 0.02) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen organic-bg">
+<header class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20 flex items-center justify-between">
+<a class="flex items-center gap-2 text-primary hover:opacity-70 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]" data-original-icon="arrow_back">arrow_back</span>
+            Back to Bookings
+        </a>
+<div class="flex items-center gap-2 bg-white/50 backdrop-blur-sm text-on-surface-variant px-4 py-1.5 rounded-full border border-outline-variant/30 font-label-sm text-[11px] tracking-widest uppercase shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Official Record
+        </div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4 md:py-8 flex flex-col gap-8">
+<!-- Elevated Confirmation Header -->
+<section class="bg-white rounded-[2.5rem] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-10 soft-elevation overflow-hidden relative border border-outline-variant/10">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+<div class="flex items-start md:items-center gap-8 relative z-10">
+<div class="w-20 h-20 shrink-0 rounded-3xl bg-primary flex items-center justify-center text-white shadow-2xl shadow-primary/20">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="space-y-2">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight leading-none">Appointment Confirmed</h1>
+<p class="font-body-lg text-on-surface-variant text-[19px]">
+                        Bailey's visit with <span class="font-semibold text-on-surface">Dr. Sarah Jenkins</span> is all set.
+                    </p>
+</div>
+</div>
+<div class="md:text-right border-t md:border-t-0 md:border-l border-outline-variant/20 pt-8 md:pt-0 md:pl-12 relative z-10">
+<p class="font-label-sm text-on-surface-variant uppercase tracking-[0.15em] mb-2 opacity-60 text-[10px]">Booking Reference</p>
+<p class="font-headline-md text-primary font-bold tracking-tight text-[28px]">VF-2026-8942</p>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Appointment Overview Card -->
+<div class="bg-white rounded-[2rem] p-10 refined-border soft-elevation">
+<div class="flex items-center gap-3 mb-10">
+<h2 class="font-headline-md text-on-surface text-[22px]">Appointment Overview</h2>
+<div class="h-px flex-1 bg-outline-variant/20 ml-2"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="group flex items-center gap-5 p-5 rounded-2xl border border-outline-variant/10 bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 cursor-default">
+<div class="w-16 h-16 rounded-2xl overflow-hidden ring-4 ring-surface-container-low transition-transform duration-500 group-hover:rotate-6">
+<img alt="Bailey" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLteodZz5iWfOonAozITmKM3VXXRP8ePlaw64sQwEZLGYbS7Paba9-kiFcqDbAXZEEZ6Y_jMwWSeOjDXGSXANBok6OQRwDI4cw423IPhw3ayNIbkf8RIrN9ReHZn6BP7bppuWlSqqsvLHAxMMnvaU8J17dAAjQJxeH15RWR8jo6PrmD3ZYxTLIt407h3ZzkTYbq0nZpQuy5lqiX8ujhaSa1MVMlpy5nOCVUH6hWqa8rtQkdjr6Wdaxd-CgE"/>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase text-[10px] tracking-[0.12em] mb-0.5">Patient</p>
+<p class="font-body-md font-bold text-on-surface text-[17px]">Bailey</p>
+<p class="font-label-sm text-on-surface-variant/80">Golden Retriever</p>
+</div>
+</div>
+<div class="group flex items-center gap-5 p-5 rounded-2xl border border-outline-variant/10 bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 cursor-default">
+<div class="w-16 h-16 rounded-2xl bg-primary-fixed/20 flex items-center justify-center text-primary-container ring-4 ring-surface-container-low transition-transform duration-500 group-hover:-rotate-6">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase text-[10px] tracking-[0.12em] mb-0.5">Specialist</p>
+<p class="font-body-md font-bold text-on-surface text-[17px]">Dr. Sarah Jenkins</p>
+<p class="font-label-sm text-on-surface-variant/80">Senior Veterinarian</p>
+</div>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex items-center justify-between p-7 rounded-[1.5rem] bg-primary/5 border border-primary/10">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[26px]">calendar_month</span>
+</div>
+<div>
+<p class="font-body-md font-bold text-on-surface text-[17px]">Monday, July 20, 2026</p>
+<p class="font-label-md text-primary/70 font-medium">10:00 AM — 10:45 AM</p>
+</div>
+</div>
+<div class="px-4 py-1.5 rounded-full bg-primary text-white font-label-sm text-[10px] uppercase tracking-widest font-bold shadow-md shadow-primary/20">Confirmed</div>
+</div>
+<div class="p-8 rounded-[1.5rem] border border-outline-variant/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase text-[10px] tracking-[0.12em] mb-1.5">Service Detail</p>
+<h3 class="font-headline-md text-[22px] text-on-surface">General Consultation</h3>
+<div class="flex items-center gap-2 font-label-md text-on-surface-variant mt-2 bg-surface-container px-3 py-1 rounded-lg w-fit">
+<span class="material-symbols-outlined text-[16px] text-primary">timer</span>
+                                    45 min duration
+                                </div>
+</div>
+<div class="md:text-right">
+<p class="font-headline-lg text-on-surface font-bold text-[36px] tracking-tight">₱850.00</p>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest bg-outline-variant/10 px-2 py-0.5 rounded">Pay at Clinic</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Clinic Location Card -->
+<div class="bg-white rounded-[2rem] refined-border soft-elevation overflow-hidden">
+<div class="flex items-center gap-3 p-10">
+<h2 class="font-headline-md text-on-surface text-[22px]">Clinic Location</h2>
+<div class="h-px flex-1 bg-outline-variant/20 ml-2"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="space-y-6 p-10">
+<div>
+<h4 class="font-body-md font-bold text-on-surface text-[18px] mb-1">VetFlow Central Care Clinic</h4>
+<p class="font-body-md text-on-surface-variant leading-relaxed text-[15px]">124 Healthcare Boulevard, Suite 4B<br/>Medical Heights, City Central</p>
+</div>
+<div class="space-y-3 pt-2">
+<div class="flex items-center gap-3 text-on-surface-variant font-label-md">
+<div class="w-9 h-9 rounded-full bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</div>
+                                    +63 (02) 8924-5500
+                                </div>
+<div class="flex items-center gap-3 text-on-surface-variant font-label-md">
+<div class="w-9 h-9 rounded-full bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+</div>
+                                    08:00 AM - 06:00 PM (Mon-Sat)
+                                </div>
+</div>
+</div>
+<!-- Refined Map Interface -->
+<div class="relative w-full overflow-hidden bg-surface-container/30 shadow-inner group h-full">
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<div class="absolute w-full h-[1.5px] bg-white top-1/3 transform -rotate-15 opacity-40"></div>
+<div class="absolute w-full h-[1.5px] bg-white top-2/3 transform rotate-8 opacity-40"></div>
+<div class="absolute h-full w-[1.5px] bg-white left-1/4 transform rotate-10 opacity-40"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-xl border-[3px] border-white transition-transform group-hover:scale-110 duration-300">
+<span class="material-symbols-outlined text-white text-[24px]" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="w-3 h-3 bg-black/10 rounded-full blur-[2px] mt-2 scale-x-150"></div>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-[10px] font-bold text-on-surface-variant border border-outline-variant/30 shadow-sm uppercase tracking-tighter">
+                                Interactive Map
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<aside class="lg:col-span-4 flex flex-col gap-8">
+<!-- Sync & Export -->
+<div class="bg-white rounded-[2rem] p-8 refined-border soft-elevation">
+<h2 class="font-label-md text-on-surface-variant font-bold uppercase tracking-[0.2em] mb-8 text-[11px] opacity-70">Sync &amp; Export</h2>
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary text-white py-4 rounded-2xl transition-all hover:brightness-110 active:scale-[0.98] font-label-md shadow-lg shadow-primary/10 font-bold">
+                            Add to Google Calendar
+                        </button>
+<button class="w-full bg-surface-container-low text-on-surface py-4 rounded-2xl transition-all hover:bg-surface-container-high active:scale-[0.98] font-label-md border border-outline-variant/20">
+                            Download Event (.ics)
+                        </button>
+<button class="w-full bg-transparent text-on-surface-variant py-4 rounded-2xl transition-all hover:text-primary active:scale-[0.98] font-label-md hover:bg-primary/5">
+                            Share Details
+                        </button>
+</div>
+</div>
+<!-- Premium Checklist Card -->
+<div class="bg-primary/[0.03] rounded-[2rem] p-10 border border-primary/10 shadow-sm relative overflow-hidden group">
+<div class="absolute -top-12 -right-12 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors duration-500"></div>
+<h2 class="font-label-md text-primary font-bold uppercase tracking-[0.2em] mb-8 text-[11px]">Pre-Visit Checklist</h2>
+<ul class="space-y-6">
+<li class="flex gap-4 items-start">
+<div class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5 shadow-sm ring-1 ring-primary/20">
+<span class="material-symbols-outlined text-primary text-[18px] font-bold" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed font-medium pt-0.5">Secure your pet on a <span class="text-on-surface font-semibold">leash</span> or in a <span class="text-on-surface font-semibold">travel carrier</span>.</p>
+</li>
+<li class="flex gap-4 items-start">
+<div class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5 shadow-sm ring-1 ring-primary/20">
+<span class="material-symbols-outlined text-primary text-[18px] font-bold" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed font-medium pt-0.5">Bring <span class="text-on-surface font-semibold">vaccination records</span> if this is your first visit.</p>
+</li>
+<li class="flex gap-4 items-start">
+<div class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5 shadow-sm ring-1 ring-primary/20">
+<span class="material-symbols-outlined text-primary text-[18px] font-bold" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed font-medium pt-0.5">Arrive by <span class="text-on-surface font-semibold">9:50 AM</span> for front-desk check-in.</p>
+</li>
+</ul>
+</div>
+<!-- Primary Actions -->
+<div class="flex flex-col gap-4">
+<button class="w-full bg-on-surface text-white py-5 rounded-[1.5rem] flex items-center justify-center gap-3 hover:bg-on-surface/90 transition-all font-headline-md text-[16px] font-extrabold shadow-xl shadow-on-surface/20 group relative overflow-hidden">
+<span class="relative z-10 flex items-center gap-3">
+                            Client Dashboard
+                            <span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1.5" style="font-variation-settings: 'wght' 700;">arrow_forward</span>
+</span>
+</button>
+<button class="w-full bg-white text-on-surface border-2 border-on-surface py-5 rounded-[1.5rem] hover:bg-on-surface hover:text-white transition-all font-headline-md text-[16px] font-extrabold shadow-lg hover:shadow-on-surface/10">
+                        Book Another
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<footer class="mt-20 py-12 border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity">
+<div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<span class="font-headline-md text-[20px] font-bold text-on-surface tracking-tight">VetFlow</span>
+</div>
+<p class="font-label-sm text-on-surface-variant text-[12px] opacity-60">© 2026 VetFlow Premium Care. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="font-label-sm text-[12px] text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

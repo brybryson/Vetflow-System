@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"></head><body class="bg-pattern font-sans antialiased text-gray-900">
+  <!-- BEGIN: Navigation Header -->
+  <header class="fixed top-0 left-0 w-full bg-white/70 backdrop-blur-md border-b border-gray-100 px-8 py-4 flex justify-between items-center z-50">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-clinicalTeal rounded-lg flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-xl">pets</span>
+      </div>
+      <span class="text-clinicalTeal font-bold text-xl tracking-tight">VetCare Premium</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors relative">
+        <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+      </button>
+      <div class="w-9 h-9 rounded-full bg-gray-200 overflow-hidden border-2 border-white shadow-sm">
+        <img alt="User Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVC_tl-MeQcZTJGZipM3BYJRc-Dhc34UBg4eNZxV2dQlwFQzfM1MnyS7iY_wvdDwfZ5BXz-vlXUHy-GJ-C6YYUHe0XXJuqEDLGA3gxLY3ufSvs22sQ66D9jCQFldAZxxearhf6uwHUMSXWs4XtkFDThp2Aqcx4f6R35jAaQXD6X9CV4iLgSH04IXXTozz0eXQd-SJZRvyHOQcMMwIPm3rVRXdYuqIM_RUd7oU7bmrkfixHQVKruY78U58w_v9W4onv5CjdtRv_TI0">
+      </div>
+    </div>
+  </header>
+  <!-- END: Navigation Header -->
+
+  <!-- BEGIN: Appointment Confirmation Modal -->
+  <main class="relative z-20 w-full max-w-lg mx-auto p-6 pt-24" data-purpose="confirmation-modal">
+    <!-- Sophisticated Layered Card Structure -->
+    <div class="relative">
+      <!-- Background Decoration Layer -->
+      <div class="absolute -inset-1 bg-gradient-to-tr from-clinicalTeal/20 to-teal-500/10 rounded-[2rem] blur-xl opacity-50"></div>
+
+      <div class="relative bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] overflow-hidden border border-white/60">
+
+        <!-- Dynamic Progress Header (Enhanced) -->
+        <div class="h-2 w-full bg-teal-50 relative overflow-hidden flex">
+          <div class="h-full w-1/4 border-r border-white/30 bg-clinicalTeal/40"></div>
+          <div class="h-full w-1/4 border-r border-white/30 bg-clinicalTeal/40"></div>
+          <div class="h-full w-1/4 border-r border-white/30 bg-clinicalTeal/10 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-clinicalTeal to-transparent opacity-60 animate-game-progress blur-sm"></div>
+          </div>
+          <div class="h-full w-1/4 bg-clinicalTeal/10"></div>
+        </div>
+
+        <div class="p-8 md:p-10">
+          <!-- Integrated Pulse Loader -->
+          <div class="flex flex-col items-center mb-8">
+            <div class="relative">
+              <div class="absolute inset-0 bg-clinicalTeal/10 rounded-full animate-ping opacity-25"></div>
+              <div class="relative w-14 h-14 bg-teal-50 rounded-full flex items-center justify-center text-clinicalTeal">
+                <span class="material-symbols-outlined text-3xl animate-pulse-slow" style="font-variation-settings: 'FILL' 1">pets</span>
+              </div>
+            </div>
+            <p class="text-[10px] font-bold text-clinicalTeal/80 mt-4 uppercase tracking-[0.2em]">Verifying Details</p>
+          </div>
+
+          <!-- Enhanced Patient Section -->
+          <div class="flex flex-col items-center text-center mb-10 mb-8">
+            <div class="relative mb-4 group">
+              <div class="absolute -inset-3 bg-gradient-to-tr from-clinicalTeal/20 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div class="relative w-28 h-28 rounded-full p-1.5 bg-white shadow-xl ring-1 ring-gray-100">
+                <img alt="Bailey" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida/AP1WRLteodZz5iWfOonAozITmKM3VXXRP8ePlaw64sQwEZLGYbS7Paba9-kiFcqDbAXZEEZ6Y_jMwWSeOjDXGSXANBok6OQRwDI4cw423IPhw3ayNIbkf8RIrN9ReHZn6BP7bppuWlSqqsvLHAxMMnvaU8J17dAAjQJxeH15RWR8jo6PrmD3ZYxTLIt407h3ZzkTYbq0nZpQuy5lqiX8ujhaSa1MVMlpy5nOCVUH6hWqa8rtQkdjr6Wdaxd-CgE">
+              </div>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Confirming <span class="text-clinicalTeal">Bailey's</span></h1>
+            <p class="text-sm text-gray-500 mt-1">Review your clinical appointment summary</p>
+          </div>
+
+          <!-- Rich Data Presentation (Grid/List with Icons) -->
+          <div class="bg-gray-50/50 rounded-3xl p-6 border border-gray-100 space-y-5">
+            <div class="grid grid-cols-1 gap-5">
+
+              <div class="flex items-center gap-4 group">
+                <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-clinicalTeal ring-1 ring-gray-100 group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-xl">medical_services</span>
+                </div>
+                <div class="flex-1">
+                  <p class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Service Type</p>
+                  <p class="text-sm font-bold text-gray-800">General Consultation</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 group">
+                <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-clinicalTeal ring-1 ring-gray-100 group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-xl">person_2</span>
+                </div>
+                <div class="flex-1">
+                  <p class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Assigned Specialist</p>
+                  <p class="text-sm font-bold text-gray-800">Dr. Sarah Jenkins</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="flex items-center gap-3 group">
+                  <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-clinicalTeal ring-1 ring-gray-100 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-xl">calendar_today</span>
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Date</p>
+                    <p class="text-sm font-bold text-gray-800">Jul 6, 2026</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 group">
+                  <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-clinicalTeal ring-1 ring-gray-100 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-xl">schedule</span>
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Time</p>
+                    <p class="text-sm font-bold text-gray-800">10:00 AM</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Fee Section (Polished) -->
+            <div class="pt-5 mt-5 border-t border-gray-200 flex justify-between items-end">
+              <div>
+                <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Total Investment</p>
+                <div class="flex items-baseline gap-1">
+                  <span class="text-lg font-semibold text-gray-400">₱</span>
+                  <span class="text-3xl font-bold text-gray-900 tabular-nums tracking-tighter">850.00</span>
+                </div>
+              </div>
+              <div class="bg-teal-50 text-clinicalTeal px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border border-teal-100/50">
+                Inclusive of VAT
+              </div>
+            </div>
+          </div>
+
+          <!-- Polished CTA Section -->
+          <div class="mt-10 space-y-4">
+            <button class="shimmer-btn w-full py-4 text-white font-bold rounded-2xl shadow-[0_12px_24px_-8px_rgba(15,118,110,0.4)] hover:shadow-[0_16px_32px_-8px_rgba(15,118,110,0.5)] transition-all hover:-translate-y-0.5 flex items-center justify-center gap-3 text-base animate-shimmer">
+              Confirm Appointment
+              <span class="material-symbols-outlined text-xl">arrow_forward</span>
+            </button>
+            <button class="w-full py-3 bg-transparent text-gray-500 font-semibold rounded-xl hover:bg-gray-50 hover:text-gray-800 transition-all text-sm flex items-center justify-center gap-2">
+
+              Go Back &amp; Edit Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Card Shadow Embellishment -->
+      <div class="absolute left-1/2 -bottom-2 -translate-x-1/2 w-[90%] h-4 bg-gray-200/40 blur-xl rounded-full -z-10"></div>
+    </div>
+
+    <footer class="mt-8 text-center">
+      <p class="text-xs text-gray-400 font-medium">Secured by VetFlow Cloud Encryption</p>
+    </footer>
+  </main>
+  <!-- END: Appointment Confirmation Modal -->
+
+</body></html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VetFlow AI | Modern Veterinary Operating System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f3f2",
+                        "on-primary-fixed-variant": "#00504a",
+                        "surface-tint": "#006a63",
+                        "secondary-container": "#fdd8cc",
+                        "tertiary-fixed-dim": "#aecdc4",
+                        "on-primary-container": "#a3faef",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bdc9c6",
+                        "surface-variant": "#e3e2e1",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#785c54",
+                        "surface-container-high": "#e9e8e7",
+                        "background": "#faf9f8",
+                        "primary-fixed-dim": "#80d5cb",
+                        "on-tertiary-container": "#d1f1e8",
+                        "on-background": "#1a1c1c",
+                        "on-tertiary-fixed": "#02201b",
+                        "primary-container": "#0f766e",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#faf9f8",
+                        "surface-dim": "#dadad9",
+                        "on-primary-fixed": "#00201d",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#9cf2e8",
+                        "on-surface-variant": "#3e4947",
+                        "on-error": "#ffffff",
+                        "surface": "#faf9f8",
+                        "inverse-on-surface": "#f1f0f0",
+                        "on-surface": "#1a1c1c",
+                        "tertiary": "#3a5750",
+                        "secondary": "#745850",
+                        "inverse-surface": "#2f3130",
+                        "primary": "#005c55",
+                        "inverse-primary": "#80d5cb",
+                        "tertiary-container": "#526f68",
+                        "on-tertiary-fixed-variant": "#304c46",
+                        "outline": "#6e7977",
+                        "secondary-fixed": "#ffdbd0",
+                        "tertiary-fixed": "#cae9e0",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e3e2e1",
+                        "secondary-fixed-dim": "#e3bfb4",
+                        "on-secondary-fixed-variant": "#5a4139",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#2a1710",
+                        "surface-container": "#eeeeed",
+                        "clinical-teal": "#0F766E"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Geist", "sans-serif"],
+                        "display": ["Geist", "sans-serif"],
+                        "body": ["Geist", "sans-serif"],
+                        "label": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #faf9f8;
+            color: #1a1c1c;
+        }
+        .hero-text-gradient {
+            background: linear-gradient(135deg, #005c55 0%, #0F766E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(8deg); }
+        }
+        .floater {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.08;
+            color: #005c55;
+            animation: float 10s ease-in-out infinite;
+        }
+        .vibrant-bg {
+            background: radial-gradient(circle at 10% 20%, rgba(15, 118, 110, 0.03) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(116, 88, 80, 0.03) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed relative vibrant-bg">
+<!-- Background Floaters -->
+<div class="floater top-[10%] left-[5%]" style="animation-delay: 0s;">
+<span class="material-symbols-outlined text-6xl">pets</span>
+</div>
+<div class="floater top-[20%] right-[10%]" style="animation-delay: 2s;">
+<span class="material-symbols-outlined text-8xl">paws</span>
+</div>
+<div class="floater top-[60%] left-[8%]" style="animation-delay: 4s;">
+<span class="material-symbols-outlined text-7xl">cruelty_free</span>
+</div>
+<div class="floater top-[80%] right-[15%]" style="animation-delay: 1s;">
+<span class="material-symbols-outlined text-5xl">paws</span>
+</div>
+<div class="floater top-[45%] right-[5%]" style="animation-delay: 3s;">
+<span class="material-symbols-outlined text-6xl">pets</span>
+</div>
+<!-- Section 1: TopNavBar -->
+<nav class="sticky top-4 mx-auto rounded-full w-[95%] max-w-7xl flex justify-between items-center px-8 py-3 z-50 bg-white/90 backdrop-blur-md border border-primary/20 shadow-lg shadow-primary/5 transition-all duration-300">
+<div class="flex items-center gap-2">
+<span class="text-title-md font-headline font-bold text-primary text-xl">VetFlow AI</span>
+</div>
+<div class="hidden md:flex items-center gap-8 font-body text-label-md font-bold text-on-surface-variant">
+<a class="hover:text-primary transition-colors duration-200" href="#">Schedule Visit</a>
+<a class="hover:text-primary transition-colors duration-200" href="#">Patient Hub</a>
+<a class="hover:text-primary transition-colors duration-200" href="#">Our Doctors</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="text-label-md font-bold text-on-surface-variant hover:text-primary transition-colors" href="#">Sign In</a>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label text-label-md font-bold hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95 shadow-lg shadow-primary/20">
+                Create Account
+            </button>
+</div>
+</nav>
+<main class="relative z-10">
+<!-- Section 2: Asymmetrical Hero -->
+<section class="max-w-7xl mx-auto px-8 pt-32 pb-48 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<!-- Left: Hero Content -->
+<div class="lg:col-span-7 space-y-10">
+<div class="space-y-6">
+<h1 class="text-5xl lg:text-7xl font-headline font-extrabold tracking-tight hero-text-gradient leading-[1.1]">
+                        The Unified Operating System for Modern Veterinary Care
+                    </h1>
+<p class="text-lg lg:text-xl text-on-surface-variant leading-relaxed max-w-2xl font-medium">
+                        Synthesize medical records, automated billing, and smart inventory management into a single clinical intelligence layer. Designed for high-velocity practices.
+                    </p>
+</div>
+<!-- Intake Widget Card -->
+<div class="bg-white p-8 rounded-3xl border border-primary/10 shadow-2xl shadow-primary/10 max-w-xl">
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="space-y-2">
+<label class="text-caption font-black text-primary uppercase tracking-widest text-[10px]">Appointment Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-2 border-transparent focus:border-primary/30 rounded-xl text-body-md py-3 px-4 focus:ring-4 focus:ring-primary/5 transition-all" type="date"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-caption font-black text-primary uppercase tracking-widest text-[10px]">Triage Level</label>
+<select class="w-full bg-surface-container-low border-2 border-transparent focus:border-primary/30 rounded-xl text-body-md py-3 px-4 focus:ring-4 focus:ring-primary/5 transition-all">
+<option>Routine Checkup</option>
+<option>Urgent Care</option>
+<option>Emergency</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-2xl font-label text-title-md font-bold flex justify-center items-center gap-3 hover:shadow-2xl hover:shadow-primary/30 transition-all active:scale-[0.98] group">
+                        Book Appointment &amp; Notify Staff
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right: Kinetic Pet Collage -->
+<div class="lg:col-span-5 relative h-[600px]">
+<!-- Macro Animal Grid -->
+<div class="absolute inset-0 grid grid-cols-2 gap-4">
+<div class="h-[85%] rounded-3xl overflow-hidden shadow-2xl border-4 border-white translate-y-12 transition-transform duration-700 hover:translate-y-8">
+<img class="w-full h-full object-cover" data-alt="A hyper-realistic, macro close-up portrait of a Border Collie dog's face in a modern veterinary clinic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4Eh0tV_c3090fdbXkGQ1LhFOeuLNnRRncL6-B8elru1m1dxsu6HqFi8R1glTTvCvH-BYUVKwkf6wDmS7ZmBy21v9StuQA7srE1vht2cPMo-LizU-tdfnsZA_g3ex0UfWMmy6d-YJERFRRK7v0iirXHFrGqO5rnOv25cgHNFuD2tMROaQgAf9hkRfvM_NzXp7MNzMGaT42YGrx_I2Z7lTXVoUcLjTJ90gFNxTYQfMMQmfZu06f2lFrbri9gHcsORksMRLMNrkKNd4"/>
+</div>
+<div class="h-[85%] rounded-3xl overflow-hidden shadow-2xl border-4 border-white transition-transform duration-700 hover:-translate-y-4">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a silver tabby cat looking directly at the camera." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBciJ7F_nwJ0lm415hB9NnVgLQL5OqNGscSCNSFxFxNJTMOofwVV015L84VtFbZJX9F3BXwe6PJFOsjZp_po1FKjlkhB8ctJ7nijABOz3CBtqcGTo9sT9LhAd-iT_-PGKh0jBXIh9UW7EZvbCnwhbLa27D8rXcB6FQbXkfBNe9O6tad7abIfkxJLwiAocGJ1z7aOh_a500kGV_dUq-2LraLjIBJJRmTbdJNLDtElm_XOsncvwSmC3urLJPQBDyj8R30j_XjmfZYbNQ"/>
+</div>
+</div>
+<!-- Overlapping Glass Cards -->
+<div class="absolute top-1/2 -left-8 w-64 glass-card p-6 rounded-3xl shadow-2xl border border-primary/20 transform -translate-y-1/2 z-10">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-md font-bold text-primary">Luna (Feline)</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-[10px] font-black uppercase tracking-tighter text-emerald-600">Checked In</span>
+</div>
+</div>
+<div class="h-16 w-full flex items-end gap-1 mb-2">
+<div class="bg-primary w-full h-8 rounded-t-lg opacity-30" style="height: 60%"></div>
+<div class="bg-primary w-full h-12 rounded-t-lg opacity-50" style="height: 80%"></div>
+<div class="bg-primary w-full h-10 rounded-t-lg opacity-70" style="height: 70%"></div>
+<div class="bg-primary w-full h-14 rounded-t-lg opacity-40" style="height: 90%"></div>
+</div>
+<p class="text-caption font-bold text-on-surface">Heart Rate: 112 BPM</p>
+</div>
+<div class="absolute bottom-12 -right-4 w-56 glass-card p-5 rounded-3xl shadow-xl border border-secondary/20 z-20">
+<div class="flex items-center gap-3 text-on-surface">
+<div class="p-2.5 bg-secondary text-on-secondary rounded-xl shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-sm">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="text-caption font-black text-secondary uppercase tracking-tight">Automation Active</span>
+<span class="text-[10px] font-bold opacity-70">n8n: Calendar Sync</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Wall of Care Bento Grid -->
+<section class="max-w-7xl mx-auto px-8 py-24 relative">
+<div class="mb-12">
+<h2 class="text-headline-lg font-headline font-bold text-primary text-4xl">Real-Time Patient Logistics</h2>
+<p class="text-body-md text-on-surface-variant font-medium mt-2">Intelligent monitoring for the modern care cycle.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-auto md:min-h-[600px]">
+<!-- Large Image Block - Milo -->
+<div class="md:col-span-2 md:row-span-2 relative group rounded-[2.5rem] overflow-hidden bg-primary-container shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A joyful golden retriever puppy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT3t_54cafmF0oYIm1b30mF3Sboqd5LPXGK5omQPxiYKlD9JATRYzf5qy8O9Ose6Pp6RSSMYzdwOHhoI4Yie4Cn6WJsL8-GUBzuS6EQ4MTNp8ESZMN0MCvv82cM2pwnG82V7BF2Df81CyaBXa5SJGMBjYkaJa4gXX6D4MiOZqFxye06lad4vZgBdXbd_RlOHn2lse09uD2OQZdqLV8uSoF7O5YC8dE9YsLBUfWyUYiCLyAqpRTvWKAVpdBod6Y5A3AVkCEEvX0_IE"/>
+<div class="absolute bottom-6 left-6 right-6 p-6 glass-card rounded-[2rem] border-2 border-primary/30 shadow-2xl shadow-primary/20">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="text-headline-sm font-black text-primary">Milo <span class="text-caption font-bold text-primary/60 ml-2">#BestPatient</span></h4>
+<p class="text-caption font-bold text-on-surface-variant">Recovery: 100% | Next Vaccination: In 7 Days</p>
+</div>
+<div class="bg-primary text-on-primary p-2 rounded-full shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-2xl" data-weight="fill">verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-Analytics Block -->
+<div class="md:col-span-2 bg-surface-container rounded-[2.5rem] p-10 flex flex-col justify-between border-2 border-primary/5 shadow-xl">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-caption font-black uppercase tracking-widest text-primary text-[10px]">Patient Analytics</span>
+<h4 class="text-headline-md font-bold mt-1 text-on-surface">Oliver (Canine)</h4>
+</div>
+<span class="bg-tertiary text-on-tertiary px-4 py-1.5 rounded-full text-caption font-black shadow-lg shadow-tertiary/20">Health Trend</span>
+</div>
+<div class="mt-8 flex items-end gap-3 h-32">
+<div class="flex-1 bg-primary/20 rounded-t-2xl h-[40%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-2xl h-[55%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-2xl h-[48%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t-2xl h-[65%]"></div>
+<div class="flex-1 bg-primary/60 rounded-t-2xl h-[85%]"></div>
+<div class="flex-1 bg-primary rounded-t-2xl h-[95%] shadow-lg shadow-primary/20"></div>
+</div>
+<div class="mt-6 flex justify-between text-caption font-black text-primary uppercase">
+<span>Jan</span>
+<span class="bg-primary-container/10 px-3 py-1 rounded-lg">Weight Gain: +2.4kg</span>
+<span>Jun</span>
+</div>
+</div>
+<!-- Small Image Block -->
+<div class="md:col-span-2 relative group rounded-[2.5rem] overflow-hidden bg-secondary-container shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A portrait of a long-eared rabbit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_uqJp_QOp1KkWS_1Dg6I1UzHS2wngjwZXbVR7DUVSoK-162T0D35Mq_4YfQ1FeVPT0_LISjJKyWNMJAdtHPThkD5TCkGWt77-keKhYSnA8ajfwyWLayDXiZAJ4yeOyoTgvJM6Hh9_b1hblymtu2PbCP0U07hNER0oyiPYs4JZZQyiiC1G-zc9GJXjUPHWmH48978TZJfsd_E4AjZ94hMRFrkLF6HW132c0m8QEgzpNIvqssxbHnT9mhRdpwIcxGauOyY27GkCtRY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-secondary/80 via-secondary/20 to-transparent flex items-end p-8">
+<div class="flex items-center gap-5 text-white">
+<div class="bg-white/20 p-3 rounded-2xl backdrop-blur-md">
+<span class="material-symbols-outlined text-4xl">medical_information</span>
+</div>
+<div>
+<h5 class="text-title-md font-black">Medical Profile: Clover</h5>
+<p class="text-caption font-bold opacity-90">Allergies: Penicillin, Grass Seed</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Elite Veterinary Staff Registry -->
+<section class="bg-surface-container/50 py-32 border-y border-primary/10">
+<div class="max-w-7xl mx-auto px-8 text-center mb-16">
+<h2 class="text-headline-lg font-headline font-bold text-primary mb-4 text-4xl">On-Duty Clinical Experts</h2>
+<div class="flex flex-wrap justify-center gap-6 mt-12">
+<div class="bg-white px-8 py-4 rounded-full shadow-xl shadow-primary/5 flex items-center gap-3 border border-primary/10">
+<span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">verified_user</span>
+<span class="text-label-md font-black text-on-surface">100% CLIENT SATISFACTION</span>
+</div>
+<div class="bg-white px-8 py-4 rounded-full shadow-xl shadow-primary/5 flex items-center gap-3 border border-primary/10">
+<span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">monitoring</span>
+<span class="text-label-md font-black text-on-surface">12 CONSULTATIONS TODAY</span>
+</div>
+</div>
+</div>
+<div class="max-w-5xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Dr. Alfren Cordova -->
+<div class="flex flex-col items-center p-10 bg-white rounded-[3rem] shadow-2xl shadow-primary/5 border border-primary/5 group hover:border-primary/20 transition-all duration-500">
+<div class="w-52 h-52 rounded-full overflow-hidden mb-8 ring-8 ring-primary-fixed/30 group-hover:ring-primary-fixed/50 transition-all duration-500 shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a male veterinarian." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAt2O9M0tFmFMpz8lLRpEuUx3GdfnLOKn8H8qALoSfefPaDI902_XFq5_qHZEhrucDGSK2PWCgpB8HwRx85i2kyn1f-qwocBePrhXOCb5_8xn_PGpHb62MC-4mhy8X8_5bfumOEwq97J6CSi8is0qJkRC0jIjBMCzUX39thMmTEpTDG6NORVehmgYj_Ilm_YHQY1EUQI_hWmOWBfErsu38vCBt5XI0teKKdqOWEWG1tM_QSxYFeRIgxJddN1pcm8O-voSY0FQ1_LE"/>
+</div>
+<h3 class="text-headline-sm font-black text-on-surface">Dr. Alfren Cordova</h3>
+<p class="text-body-md text-primary font-black uppercase tracking-widest text-[12px] mt-1">Advanced Veterinary Surgery</p>
+<div class="mt-8 flex items-center gap-3 px-6 py-2.5 bg-secondary-container text-secondary rounded-full text-caption font-black">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+                        IN CONSULTATION
+                    </div>
+</div>
+<!-- Dr. Rej Mediodia -->
+<div class="flex flex-col items-center p-10 bg-white rounded-[3rem] shadow-2xl shadow-primary/5 border border-primary/5 group hover:border-primary/20 transition-all duration-500">
+<div class="w-52 h-52 rounded-full overflow-hidden mb-8 ring-8 ring-primary-fixed/30 group-hover:ring-primary-fixed/50 transition-all duration-500 shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female veterinarian." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuX5Ncl8gG-74fFN8JL9CAhKfk6VHwathgXzflhKS0BPaDQwVnPOl-yp12ht55IkqtHV-YzPWjOpKbrhyKqilGDzAfUaCB7g9JBxtrrfH4peDQ1ZNsOY5iYTkKRnfTXSippoPVlaW3a5uQtftQw3Qw4u75qmT3hgPfHdyBH9qFvV06VUBbEhNvFjE-MBRPe8NX7mjxAMC0RJ1bKv0z0v_nsNNPYUnjs2fG2ZzgHq6aimo4vBKwVDpHCgBLE15Rh8oeT9tnYByEeSk"/>
+</div>
+<h3 class="text-headline-sm font-black text-on-surface">Dr. Rej Mediodia</h3>
+<p class="text-body-md text-primary font-black uppercase tracking-widest text-[12px] mt-1">Internal Medicine &amp; AI Diagnostics</p>
+<div class="mt-8 flex items-center gap-3 px-6 py-2.5 bg-primary-fixed text-primary rounded-full text-caption font-black">
+<span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>
+                        AVAILABLE
+                    </div>
+</div>
+</div>
+</section>
+<!-- Section 5: Enterprise Architecture (Updated) -->
+<section class="max-w-7xl mx-auto px-8 py-32">
+<div class="text-center mb-20">
+<h2 class="text-headline-lg font-headline font-bold text-clinical-teal text-4xl">Enterprise Architecture</h2>
+<p class="text-body-md text-on-surface-variant mt-4 font-medium">Built for scale, secured for life.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- SOAP Card -->
+<div class="space-y-6 group p-8 rounded-[2rem] bg-white border border-outline-variant transition-all duration-300 hover:shadow-xl hover:shadow-clinical-teal/5">
+<div class="w-16 h-16 bg-surface-container-low text-clinical-teal flex items-center justify-center rounded-2xl">
+<span class="material-symbols-outlined text-3xl" data-weight="fill">psychology</span>
+</div>
+<h4 class="text-title-lg font-black text-on-surface">AI-Driven Clinical SOAP</h4>
+<p class="text-body-md text-on-surface-variant leading-relaxed font-medium">
+                        Instant documentation powered by natural language processing. Convert exam conversations into structured medical records with zero manual entry.
+                    </p>
+</div>
+<!-- Automation Card -->
+<div class="space-y-6 group p-8 rounded-[2rem] bg-white border border-outline-variant transition-all duration-300 hover:shadow-xl hover:shadow-clinical-teal/5">
+<div class="w-16 h-16 bg-surface-container-low text-clinical-teal flex items-center justify-center rounded-2xl">
+<span class="material-symbols-outlined text-3xl" data-weight="fill">hub</span>
+</div>
+<h4 class="text-title-lg font-black text-on-surface">Multi-Channel n8n Automation</h4>
+<p class="text-body-md text-on-surface-variant leading-relaxed font-medium">
+                        Zero Administrative Overhead. Programmatic patient reminders, insurance claims, and inventory restocking triggered by clinical events.
+                    </p>
+</div>
+<!-- Storage Card -->
+<div class="space-y-6 group p-8 rounded-[2rem] bg-white border border-outline-variant transition-all duration-300 hover:shadow-xl hover:shadow-clinical-teal/5">
+<div class="w-16 h-16 bg-surface-container-low text-clinical-teal flex items-center justify-center rounded-2xl">
+<span class="material-symbols-outlined text-3xl" data-weight="fill">database</span>
+</div>
+<h4 class="text-title-lg font-black text-on-surface">Isolated Relational Storage</h4>
+<p class="text-body-md text-on-surface-variant leading-relaxed font-medium">
+                        Enterprise Reliability with HIPAA-compliant encryption. Multi-region redundancy ensuring patient data is always accessible.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Final CTA Section (Updated) -->
+<section class="max-w-7xl mx-auto px-8 pb-32">
+<div class="bg-clinical-teal rounded-[3rem] p-12 md:p-20 text-center space-y-10 shadow-2xl relative overflow-hidden">
+<div class="absolute inset-0 bg-black/5 pointer-events-none"></div>
+<div class="relative z-10 space-y-4">
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold text-white">Ready to reclaim your clinic's time?</h2>
+<p class="text-white/80 text-lg md:text-xl max-w-2xl mx-auto font-medium">
+                        Join 500+ modern veterinary practices scaling with VetFlow AI.
+                    </p>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row justify-center gap-6">
+<button class="bg-white text-clinical-teal px-10 py-4 rounded-2xl font-label text-title-md font-bold hover:bg-surface-container-lowest transition-all active:scale-95 shadow-xl">
+                        Start Free Trial
+                    </button>
+<button class="bg-clinical-teal border-2 border-white/20 text-white px-10 py-4 rounded-2xl font-label text-title-md font-bold hover:bg-white/10 transition-all active:scale-95">
+                        Book a Demo
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 px-8 md:px-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-end bg-inverse-surface text-surface-bright relative z-10 rounded-t-[3rem] shadow-2xl">
+<div class="space-y-8">
+<div class="text-headline-lg font-headline font-bold text-primary-fixed text-4xl">VetFlow AI</div>
+<p class="font-body text-body-md text-surface-variant/70 max-w-sm font-medium">
+                © 2024 VetFlow AI. Compassionate Care for Modern Clinics.
+            </p>
+</div>
+<div class="flex flex-wrap gap-x-12 gap-y-4 md:justify-end">
+<a class="font-body text-label-md font-bold text-surface-variant/80 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-body text-label-md font-bold text-surface-variant/80 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-body text-label-md font-bold text-surface-variant/80 hover:text-white transition-colors" href="#">Security</a>
+<a class="font-body text-label-md font-bold text-surface-variant/80 hover:text-white transition-colors" href="#">Support</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions and effects
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-2xl');
+                nav.classList.add('scale-[0.98]');
+                nav.classList.add('bg-white/95');
+            } else {
+                nav.classList.remove('shadow-2xl');
+                nav.classList.remove('scale-[0.98]');
+                nav.classList.remove('bg-white/95');
+            }
+        });
+
+        const collageImages = document.querySelectorAll('.lg\\:col-span-5 img');
+        collageImages.forEach(img => {
+            img.addEventListener('mousemove', (e) => {
+                const { offsetX, offsetY, target } = e;
+                const { clientWidth, clientHeight } = target;
+                const moveX = (offsetX / clientWidth - 0.5) * 15;
+                const moveY = (offsetY / clientHeight - 0.5) * 15;
+                target.style.transform = `scale(1.08) translate(${moveX}px, ${moveY}px)`;
+            });
+            img.addEventListener('mouseleave', (e) => {
+                e.target.style.transform = `scale(1) translate(0, 0)`;
+            });
+        });
+    </script>
+</body></html>

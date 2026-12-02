@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<title>VetFlow - Reschedule Appointment</title>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .organic-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(15, 118, 110, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bdc9c6;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "secondary": "#855300",
+                        "primary-fixed": "#9cf2e8",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed": "#cfeacd",
+                        "on-tertiary-fixed-variant": "#364c37",
+                        "on-tertiary-container": "#d6f1d4",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#00504a",
+                        "tertiary-fixed-dim": "#b3cdb2",
+                        "on-surface-variant": "#3e4947",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed": "#00201d",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "primary-fixed-dim": "#80d5cb",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-container": "#fea619",
+                        "tertiary": "#405741",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#6e7977",
+                        "primary-container": "#0f766e",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#684000",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006a63",
+                        "outline-variant": "#bdc9c6",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#ffddb8",
+                        "on-tertiary-fixed": "#0a200e",
+                        "inverse-primary": "#80d5cb",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary-container": "#a3faef",
+                        "primary": "#005c55",
+                        "on-surface": "#191c1e",
+                        "tertiary-container": "#586f58"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "label-md": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface overflow-hidden">
+<!-- Blurred Background Hub Simulation -->
+<div class="fixed inset-0 organic-bg pointer-events-none blur-xl opacity-40 scale-110">
+<div class="flex flex-col h-full">
+<header class="h-16 flex items-center px-12 border-b border-outline-variant bg-white/50">
+<div class="w-32 h-6 bg-primary/20 rounded"></div>
+<div class="ml-auto flex gap-4">
+<div class="w-24 h-6 bg-primary/10 rounded"></div>
+<div class="w-8 h-8 rounded-full bg-primary/20"></div>
+</div>
+</header>
+<main class="p-12 grid grid-cols-3 gap-8">
+<div class="h-64 bg-white/60 rounded-3xl"></div>
+<div class="h-64 bg-white/60 rounded-3xl"></div>
+<div class="h-64 bg-white/60 rounded-3xl"></div>
+<div class="col-span-2 h-96 bg-white/60 rounded-3xl"></div>
+<div class="h-96 bg-white/60 rounded-3xl"></div>
+</main>
+</div>
+</div>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 bg-inverse-surface/10 glass-blur z-50 flex items-center justify-center p-4">
+<!-- Main Modal Container -->
+<div class="bg-surface-container-lowest w-full max-w-[1000px] h-[720px] rounded-3xl shadow-2xl overflow-hidden flex animate-in fade-in zoom-in duration-300">
+<!-- Left Pane: Immersive Profile -->
+<div class="w-5/12 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLteodZz5iWfOonAozITmKM3VXXRP8ePlaw64sQwEZLGYbS7Paba9-kiFcqDbAXZEEZ6Y_jMwWSeOjDXGSXANBok6OQRwDI4cw423IPhw3ayNIbkf8RIrN9ReHZn6BP7bppuWlSqqsvLHAxMMnvaU8J17dAAjQJxeH15RWR8jo6PrmD3ZYxTLIt407h3ZzkTYbq0nZpQuy5lqiX8ujhaSa1MVMlpy5nOCVUH6hWqa8rtQkdjr6Wdaxd-CgE')">
+</div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<!-- Content Anchor -->
+<div class="absolute bottom-10 left-10 text-white">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 backdrop-blur-md border border-white/20 mb-3">
+<span class="material-symbols-outlined text-[16px]">pets</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Patient Profile</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-white">Bailey</h1>
+<p class="font-body-md text-white/80">Golden Retriever • 4 Years</p>
+</div>
+</div>
+<!-- Right Pane: Operational Interface -->
+<div class="w-7/12 flex flex-col h-full bg-surface-container-lowest relative">
+<!-- Header -->
+<div class="p-8 pb-4 flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Reschedule Appointment</h2>
+<button class="w-10 h-10 rounded-full hover:bg-surface-variant flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</div>
+<!-- Scrollable Content Section -->
+<div class="flex-1 overflow-y-auto px-8 py-2 custom-scrollbar space-y-8">
+<!-- Original Selection Context -->
+<div class="bg-surface-container-low p-4 rounded-2xl border border-outline-variant/30 flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">event_busy</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Current Appointment</p>
+<p class="font-body-md font-bold text-on-surface">July 10, 2026 • 10:00 AM</p>
+</div>
+<div class="ml-auto">
+<span class="px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant text-label-sm font-label-sm">Standard Checkup</span>
+</div>
+</div>
+<!-- Date Selection: Calendar Interface -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-label-md text-label-md text-primary font-bold uppercase tracking-tight">Select New Date</h3>
+<div class="flex gap-2">
+<button class="p-1 rounded-lg hover:bg-surface-variant"><span class="material-symbols-outlined">chevron_left</span></button>
+<span class="font-label-md text-label-md px-2">July 2026</span>
+<button class="p-1 rounded-lg hover:bg-surface-variant"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<!-- Weekdays -->
+<div class="text-label-sm font-label-sm text-on-surface-variant py-2">M</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant py-2">T</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant py-2">W</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant py-2">T</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant py-2">F</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant py-2">S</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant py-2">S</div>
+<!-- Calendar Grid - July 2026 -->
+<!-- Offset -->
+<div class="p-3 text-outline-variant opacity-20">29</div>
+<div class="p-3 text-outline-variant opacity-20">30</div>
+<!-- Month Days -->
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10 transition-colors">1</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">2</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">3</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10 text-outline-variant cursor-not-allowed">4</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10 text-outline-variant cursor-not-allowed">5</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">6</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">7</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">8</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">9</button>
+<!-- Current Day -->
+<button class="p-3 font-label-md rounded-xl bg-surface-variant text-outline relative group">
+                                10
+                                <div class="absolute top-1 right-1 w-1.5 h-1.5 bg-error rounded-full"></div>
+</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">11</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10 text-outline-variant cursor-not-allowed">12</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">13</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">14</button>
+<!-- Selection Highlight -->
+<button class="p-3 font-label-md rounded-xl bg-primary-container text-on-primary-container font-bold shadow-lg shadow-primary-container/20 ring-4 ring-primary-container/10 transform scale-110">15</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">16</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">17</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10 text-outline-variant cursor-not-allowed">18</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10 text-outline-variant cursor-not-allowed">19</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">20</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">21</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">22</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">23</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">24</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10 text-outline-variant cursor-not-allowed">25</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10 text-outline-variant cursor-not-allowed">26</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">27</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">28</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">29</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">30</button>
+<button class="p-3 font-label-md rounded-xl hover:bg-primary-container/10">31</button>
+</div>
+</section>
+<!-- Time Selection: 30min slots -->
+<section class="pb-6">
+<h3 class="font-label-md text-label-md text-primary font-bold uppercase tracking-tight mb-4">Available Slots</h3>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">08:00 AM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">08:30 AM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">09:00 AM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant opacity-40 bg-surface-container-high cursor-not-allowed line-through">09:30 AM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">10:00 AM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">10:30 AM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">11:00 AM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">11:30 AM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">01:00 PM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">01:30 PM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">02:00 PM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">02:30 PM</button>
+<!-- Selected Slot -->
+<button class="py-2.5 px-3 rounded-xl bg-primary-container text-on-primary-container font-bold border border-primary-container shadow-md scale-105">03:00 PM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">03:30 PM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">04:00 PM</button>
+<button class="py-2.5 px-3 rounded-xl border border-outline-variant font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-all">04:30 PM</button>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<div class="p-8 border-t border-outline-variant/30 flex items-center justify-between gap-4 bg-surface-bright">
+<div class="flex-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Confirmed Selection</p>
+<p class="font-body-md font-bold text-primary">July 15 • 3:00 PM</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 rounded-2xl border border-outline text-on-surface font-label-md hover:bg-surface-container-high transition-all active:scale-95">
+                            Keep Original
+                        </button>
+<button class="px-8 py-3 rounded-2xl bg-primary-container text-on-primary-container font-label-md shadow-lg shadow-primary-container/20 hover:scale-[1.02] active:scale-98 transition-all">
+                            Confirm Reschedule
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        // Simple scale effect for calendar days and time slots
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.95)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = '';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        // Close modal logic (simulated)
+        document.querySelector('button[class*="close"]').addEventListener('click', () => {
+            const modal = document.querySelector('.animate-in');
+            modal.classList.add('animate-out', 'fade-out', 'zoom-out');
+            setTimeout(() => {
+                document.querySelector('.fixed.inset-0.z-50').style.display = 'none';
+            }, 300);
+        });
+    </script>
+</body></html>

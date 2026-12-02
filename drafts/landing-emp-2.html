@@ -1,0 +1,506 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#364c37",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "secondary": "#855300",
+                        "secondary-fixed": "#ffddb8",
+                        "primary": "#005c55",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-fixed-variant": "#00504a",
+                        "tertiary-fixed-dim": "#b3cdb2",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#80d5cb",
+                        "on-tertiary-container": "#d6f1d4",
+                        "on-secondary-container": "#684000",
+                        "surface-dim": "#d8dadc",
+                        "inverse-primary": "#80d5cb",
+                        "on-primary-container": "#a3faef",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "surface-container-low": "#f2f4f6",
+                        "surface": "#f7f9fb",
+                        "outline-variant": "#bdc9c6",
+                        "tertiary-fixed": "#cfeacd",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "outline": "#6e7977",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#0a200e",
+                        "surface-container": "#eceef0",
+                        "surface-tint": "#006a63",
+                        "on-primary-fixed": "#00201d",
+                        "secondary-container": "#fea619",
+                        "on-surface-variant": "#3e4947",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-container": "#0f766e",
+                        "primary-fixed": "#9cf2e8",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#405741",
+                        "tertiary-container": "#586f58",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Geist"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "label-md": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    }catch(_e){}</script></head><body class="bg-surface text-on-surface">
+<!-- Background Layer -->
+<div class="fixed inset-0 -z-10 overflow-hidden">
+<!-- CSS Animated Floaties -->
+<div class="paw-floater left-[5%] text-primary" style="animation-delay: 0s; animation-duration: 35s;">
+<span class="material-symbols-outlined text-4xl">pets</span>
+</div>
+<div class="paw-floater left-[45%] text-secondary" style="animation-delay: -10s; animation-duration: 28s;">
+<span class="material-symbols-outlined text-2xl">pets</span>
+</div>
+<div class="paw-floater left-[85%] text-primary-container" style="animation-delay: -22s; animation-duration: 40s;">
+<span class="material-symbols-outlined text-3xl">pets</span>
+</div>
+</div>
+<!-- Top Navigation -->
+<header class="bg-surface-container-lowest/80 backdrop-blur-md fixed top-0 z-50 w-full border-b border-outline-variant/30">
+<nav class="flex justify-between items-center w-full px-margin-desktop py-4 mx-auto max-w-container-max">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/AP1WRLsK5G-9YmpNrIB8yvgu_hYDI6_Ed2SUwonuxep5klejKbCCnmMfxfuiWsz-szgy95CkeHZ0U_l07FvlGR4a0jZmSbswiaU5DwWSyVngSIzl9cQtV_QMbWKTi0N0m-VfUvfKAGhB2WGuBHz5OZFXLfCMBA2zwx58R6APgVklDM-Vac_5Gxb-m7AftTepAiT-n4Jk3hNZd_l657ncNpyh5E9w5EQC2d5QtUa8YnXg3Fird1rdSTWZ_I0FFXk" alt="VetFlow Logo" class="h-8 w-auto"><span class="font-headline-md text-headline-md font-bold text-primary">VetFlow AI</span></div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Patients</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Inventory</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Schedule</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-low px-4 py-1.5 rounded-full flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">n8n Engine: Active</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center border border-primary/10">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+</div>
+</nav>
+</header>
+<main class="">
+<!-- Redesigned Hero Section: The Command Center -->
+<section class="relative min-h-[95vh] flex items-center overflow-hidden pt-20 py-32">
+<!-- Main Container -->
+<div class="max-w-container-max mx-auto px-margin-desktop w-full relative z-10">
+<div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-0">
+<!-- Left Content Area (Asymmetrical) -->
+<div class="w-full lg:w-5/12 z-20 space-y-8 animate__animated animate__fadeInLeft space-y-12"><div class="space-y-6">
+<div class="space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary border border-primary/20 rounded-full font-label-sm text-label-sm uppercase tracking-widest">
+            Clinical Workspace
+        </div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface leading-relaxed tracking-wider mt-24">
+            Less Paperwork.<br>
+<span class="text-primary">More Healing.</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            Your centralized command for patient triage, pharmacy automation, and surgical coordination.
+        </p>
+</div>
+<!-- Compact Staff Access Card -->
+<div class="bg-white/90 backdrop-blur-md p-10 rounded-[32px] shadow-sm max-w-md border border-outline-variant/20 space-y-8">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Staff Access</span>
+
+</div>
+<div class="space-y-3">
+<div class="relative">
+<input class="w-full bg-white/50 border-outline-variant/30 rounded-lg py-2 px-3 text-sm focus:ring-primary focus:border-primary placeholder:text-outline/50 py-4 px-6" placeholder="Staff ID / Email" type="text">
+</div>
+<div class="relative">
+<input class="w-full bg-white/50 border-outline-variant/30 rounded-lg py-2 px-3 text-sm focus:ring-primary focus:border-primary placeholder:text-outline/50 py-4 px-6" placeholder="Passcode" type="password">
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-white rounded-full font-label-md text-label-md hover:shadow-lg transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined text-lg">login</span>
+                Launch Workspace
+            </button>
+<div class="flex items-center gap-3 pt-1">
+<div class="flex-1 h-[1px] bg-outline-variant/20"></div>
+<span class="text-[10px] text-outline uppercase font-bold">Quick Sign-in</span>
+<div class="flex-1 h-[1px] bg-outline-variant/20"></div>
+</div>
+<div class="flex justify-center gap-4">
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-surface-container transition-colors">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkr_V6rqMOkUyfbyudo1PFRoLAidbkT8XF4ryS9QE2OvdPGG34sO60ioy01e8l3ncgUUWumd8-Msz4X5FP56DDOUmhB0fapiZpyZcuX_FalSt3UsNl_kdXA9HXxKPvam1hwxRYbS_ngz1PYBpZ2VYMxCBuVkZPhEN938gd48plN7Vs4ARLT7IjBL2MIHHwOPu65jN3QxIIPgrhRKRC-jlLmhU_R4vQrUnPlSO-BvQQ_ng88VG3iaTJUk9gn9mIPc04G4OGg-BpCKA">
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-xl">apple</span>
+</button>
+</div>
+<div class="pt-4 border-t border-outline-variant/20 flex justify-between">
+<div class="text-center">
+<div class="font-bold text-secondary">14</div>
+<div class="text-[10px] text-on-surface-variant uppercase">Queue</div>
+</div>
+<div class="text-center">
+<div class="font-bold text-primary">02</div>
+<div class="text-[10px] text-on-surface-variant uppercase">Surgery</div>
+</div>
+<div class="text-center">
+<div class="font-bold text-on-surface">06</div>
+<div class="text-[10px] text-on-surface-variant uppercase">Rounds</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<!-- Right Visual Area (Layered Artistic Editorial) -->
+<div class="w-full lg:w-7/12 relative h-[500px] lg:h-[700px] flex items-center justify-end">
+<!-- High-fidelity Hero Image -->
+<div class="w-[90%] h-[90%] rounded-[32px] overflow-hidden relative premium-shadow animate__animated animate__fadeInRight">
+<img alt="High-fidelity veterinarian care" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuu3xkVdUVjPyDTRvC-bG2xXq67elYK8Lh5DieT--a03RASZInXjXI-X1h3lo2IXXpmvMH49qMY01quw2JwBmIqWGXWvvPLIYNCOo3DHgipcH4FtQuzzrCW93g13cbjM40oGLP_rHs6mEe0EvL53KxROZADeXz5jM0tEgGgZqtU89mBcEJ9uJsnLFQS7Q8mmAU9JicQpUd9cTDjZmxONEAsqgBEmLmj6NXRDMsDHGKC-8eRedE6cnLp9w">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent"></div>
+</div>
+<!-- Overlapping Status Tiles -->
+<div class="absolute left-0 lg:left-[-5%] top-[10%] glass-card p-5 rounded-2xl premium-shadow border border-white/50 w-48 animate__animated animate__fadeInUp lg:left-[-15%]" style="animation-delay: 0.4s;">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-xl" data-original-icon="triage">circle</span>
+</div>
+<span class="font-label-md text-label-md font-bold">Active Triage</span>
+</div>
+<div class="space-y-2">
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-2/3"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant font-medium">85% Capacity Efficiency</p>
+</div>
+</div>
+<div class="absolute right-4 lg:right-[-5%] bottom-[15%] glass-card p-5 rounded-2xl premium-shadow border border-white/50 w-48 animate__animated animate__fadeInUp z-20" style="animation-delay: 0.6s;">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">medical_services</span>
+</div>
+<span class="font-label-md text-label-md font-bold">Staff On-Duty</span>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary-fixed flex items-center justify-center text-[10px] font-bold">DA</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-secondary-fixed flex items-center justify-center text-[10px] font-bold">SM</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold">LW</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Transition Decorative Element -->
+<div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
+</section>
+<!-- Intelligence Console (Transition Area) -->
+<div class="max-w-container-max mx-auto px-margin-desktop py-24 space-y-32">
+<!-- Intake & Triage -->
+<section class="entrance-reveal grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+<div class="md:col-span-5 space-y-6">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-secondary-fixed/50 text-secondary-fixed-variant rounded-full font-label-sm text-label-sm border border-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+                    Intake Module
+                </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Intelligent Triage Management</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">Streamline patient arrivals with AI-assisted severity scoring. Prioritize high-acuity cases automatically while maintaining a smooth flow for routine checks.</p>
+<div class="flex gap-4 pt-4">
+<button class="w-full py-4 bg-primary text-white rounded-full font-label-md text-label-md hover:shadow-lg transition-all flex items-center justify-center gap-3">New Intake</button>
+<button class="px-8 py-3 border border-outline text-on-surface rounded-full font-label-md text-label-md hover:bg-surface-container transition-all">View Queue</button>
+</div>
+</div>
+<div class="md:col-span-7">
+<div class="grid grid-cols-2 gap-8">
+<div class="bg-surface-container-lowest p-8 rounded-[32px] border border-outline-variant/30 shadow-sm hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" style="font-variation-settings: &quot;FILL&quot; 1;">emergency</span>
+<h4 class="font-headline-md text-headline-md mb-2">High Acuity</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">3 patients requiring immediate stabilization.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[32px] border border-outline-variant/30 shadow-sm mt-12 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-4xl text-secondary mb-4">pets</span>
+<h4 class="font-headline-md text-headline-md mb-2">Routine Care</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">8 patients for scheduled wellness checks.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Patient Registry Bento -->
+<section class="entrance-reveal space-y-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div class="space-y-4">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-fixed/50 text-on-primary-fixed rounded-full font-label-sm text-label-sm border border-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">folder_shared</span>
+                        Central Registry
+                    </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Clinical Patient Records</h2>
+</div>
+<div class="relative w-full md:w-80">
+<input class="w-full bg-surface-container-lowest border-outline-variant/50 rounded-full pl-12 py-3 focus:ring-primary focus:border-primary placeholder:text-outline/50 py-4 px-6" placeholder="Search by name or chip ID..." type="text">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Patient Card 1 -->
+<div class="bg-surface-container-lowest rounded-[32px] overflow-hidden border border-outline-variant/30 group hover:shadow-xl transition-all">
+<div class="h-48 relative">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAdGNb6OJ0Az9RRIlxfc7cOsYVxPm_BMskdABxeYEjlUkI2_JXIFPzphFiQoHVL8A9aNMxtnOSu-O3WfT5wtA-_ap_ENrPDi7RhJW7VFDEoxxky5BoK_yulgblJA6t8ttOMbCQRM-BoM3D4JDiNgK6Ax3il5pqCNH5B2cPCYtDMJbflrXLiDUly6d1LjvmMcHLhiOpzXb_E_LL-GMrch_On-sU0XcsTlyAljQOJJbjU5PRuPXHOPKNcai3lXRmgdlPtQUvTqdSOqu0&quot;);"></div>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-full px-3 py-1 font-label-sm text-label-sm text-primary">Stable</div>
+</div>
+<div class="p-6 space-y-4">
+<div>
+<h5 class="font-headline-md text-headline-md">Buddy</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Golden Retriever • 4y</p>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">vaccines</span>
+<span class="text-label-sm">Rabies due: 22 Oct</span>
+</div>
+</div>
+</div>
+<!-- Patient Card 2 -->
+<div class="bg-surface-container-lowest rounded-[32px] overflow-hidden border border-outline-variant/30 group hover:shadow-xl transition-all">
+<div class="h-48 relative">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAoc6tmtxKiI7NluY3W_zTvvfbaIguIAPhUEhWszn2A9q1BgaqySyhzMesX4I3mxEUnPujjNTyZTqXFqr5A1gp3pJjOMR8ioMZFLLx7aVw2hExq7BME2gdsWimM6iYKqklY6sNjXO4QCaSav0lfRE_K1FaffDE326pX-c8m6a9M7-_YUTBxyrcBDmHoQPNPe1Icfwy4qLzwBx6My9CllGiLDOp72PfQ5ijADs43o3yvnsq2AId_I4NrGMj9okvC-tmV6ATiLPiWWHQ&quot;);"></div>
+<div class="absolute top-4 right-4 bg-secondary-container/90 backdrop-blur rounded-full px-3 py-1 font-label-sm text-label-sm text-on-secondary-container">Observation</div>
+</div>
+<div class="p-6 space-y-4">
+<div>
+<h5 class="font-headline-md text-headline-md">Misty</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Siamese • 2y</p>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">medication</span>
+<span class="text-label-sm">Post-Op Checkup</span>
+</div>
+</div>
+</div>
+<!-- Patient Card 3 -->
+<div class="bg-surface-container-lowest rounded-[32px] overflow-hidden border border-outline-variant/30 group hover:shadow-xl transition-all">
+<div class="h-48 relative">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBLLu7paLqOvZjQVVlE8cnWaFZU0qdvSFZ6JX3i28erJh-l-0Np8j7YpAtYR7v6stKwhDEGKyPlZdr2fAQ8fAez4xTy2jzZlbH2k7YXo9uUNUhQHqdyLdSmaOWVrRAGtrMM0Fxk--zN-BOvdlFqZiUkCofaM-o4uDOaBwEg7yKnJPNr4UMfZrRyT_atM_jYKHPpRg7th0wmdORBDsiDQgGq-wR1bzCZuk2dTq6BkzbQhPmxkvn0y-F81HjW7FDjw5a7Wh_0Jg9FfSw&quot;);"></div>
+<div class="absolute top-4 right-4 bg-error-container/90 backdrop-blur rounded-full px-3 py-1 font-label-sm text-label-sm text-error">Urgent</div>
+</div>
+<div class="p-6 space-y-4">
+<div>
+<h5 class="font-headline-md text-headline-md">Tank</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Frenchie • 6m</p>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="text-label-sm">Acute Respiratory</span>
+</div>
+</div>
+</div>
+<!-- Action Card -->
+<div class="border-2 border-dashed border-outline-variant/50 rounded-[32px] flex flex-col items-center justify-center p-8 text-center group cursor-pointer hover:border-primary transition-colors">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary">add</span>
+</div>
+<h6 class="font-label-md text-label-md text-on-surface">Register New Patient</h6>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Add clinical data and owner details.</p>
+</div>
+</div>
+</section>
+<!-- Inventory & Supply -->
+<section class="entrance-reveal bg-surface-container-high rounded-[48px] p-12 overflow-hidden relative">
+<div class="absolute -right-20 -bottom-20 opacity-10">
+<span class="material-symbols-outlined text-[320px]">pill</span>
+</div>
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="space-y-4">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-tertiary-fixed text-on-tertiary-fixed rounded-full font-label-sm text-label-sm border border-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                            Inventory Asset Tracking
+                        </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Pharmacy &amp; Supply Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Automated restocking alerts and pharmaceutical logging. Integration with national databases ensures you never run out of critical life-saving medications.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 bg-white rounded-2xl border border-outline-variant/30">
+<div class="text-primary font-headline-md text-headline-md">92%</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Stock Accuracy</div>
+</div>
+<div class="p-6 bg-white rounded-2xl border border-outline-variant/30">
+<div class="text-secondary font-headline-md text-headline-md">04</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Low Stock Alerts</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-3xl p-8 shadow-inner border border-outline-variant/30">
+<h4 class="font-label-md text-label-md mb-6 uppercase tracking-widest text-on-surface-variant">Critical Alerts</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-error-container/20 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">dangerous</span>
+<span class="font-label-md text-label-md">Amoxicillin Drops</span>
+</div>
+<span class="font-label-sm text-label-sm text-error">Out of Stock</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-secondary-container/20 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">warning</span>
+<span class="font-label-md text-label-md">Surgical Sutures (3-0)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-secondary-container">2 Units Left</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-primary-container/20 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<span class="font-label-md text-label-md">Rabies Vaccines</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">In Transit</span>
+</div>
+</div>
+<button class="w-full mt-8 py-3 border border-primary text-primary font-label-md text-label-md rounded-xl hover:bg-primary-fixed transition-colors">
+                        Manage Full Inventory
+                    </button>
+</div>
+</div>
+</section>
+<!-- Scheduler -->
+<section class="entrance-reveal">
+<div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container/80 text-on-primary-container rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                    Staff Scheduling
+                </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daily Operational Roadmap</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Coordinate surgical theaters, exam rooms, and specialist rounds in a single unified view.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-[48px] border border-outline-variant/30 p-10 shadow-sm">
+<div class="grid grid-cols-7 gap-4 mb-10">
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center pb-4 border-b border-outline-variant/30">Mon</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center pb-4 border-b border-outline-variant/30">Tue</div>
+<div class="font-label-sm text-label-sm text-primary font-bold text-center pb-4 border-b-2 border-primary">Wed</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center pb-4 border-b border-outline-variant/30">Thu</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center pb-4 border-b border-outline-variant/30">Fri</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center pb-4 border-b border-outline-variant/30">Sat</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center pb-4 border-b border-outline-variant/30">Sun</div>
+</div>
+<div class="space-y-6">
+<div class="flex items-start gap-8 group">
+<div class="w-20 pt-1 font-label-md text-label-md text-on-surface-variant">08:00 AM</div>
+<div class="flex-1 p-5 bg-primary-container/5 border-l-4 border-primary rounded-r-3xl group-hover:bg-primary-container/10 transition-colors">
+<div class="flex justify-between">
+<span class="font-label-md text-label-md text-primary font-bold">Surgical Rounds</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">OR-1 • Dr. Aris</span>
+</div>
+<p class="text-sm text-on-surface-variant mt-2">Pre-op preparation for 3 cases.</p>
+</div>
+</div>
+<div class="flex items-start gap-8 group">
+<div class="w-20 pt-1 font-label-md text-label-md text-on-surface-variant">09:30 AM</div>
+<div class="flex-1 p-5 bg-secondary-container/5 border-l-4 border-secondary rounded-r-3xl group-hover:bg-secondary-container/10 transition-colors">
+<div class="flex justify-between">
+<span class="font-label-md text-label-md text-secondary font-bold">General Outpatient</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Exam A • Dr. Sarah</span>
+</div>
+<p class="text-sm text-on-surface-variant mt-2">Routine wellness vaccinations (4 appointments).</p>
+</div>
+</div>
+<div class="flex items-start gap-8 group">
+<div class="w-20 pt-1 font-label-md text-label-md text-on-surface-variant">11:00 AM</div>
+<div class="flex-1 p-5 bg-tertiary-container/5 border-l-4 border-tertiary rounded-r-3xl group-hover:bg-tertiary-container/10 transition-colors">
+<div class="flex justify-between">
+<span class="font-label-md text-label-md text-tertiary font-bold">Specialist Consult</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Imaging Center • Dr. Wong</span>
+</div>
+<p class="text-sm text-on-surface-variant mt-2">Ultrasound review for internal diagnostics.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-32 relative bg-surface-container-low overflow-hidden border-t border-outline-variant/30">
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAuFYkeVR_Ru3ojUi2o4KnTDBxh_34ZLCQFqt5mLBofldIJDlKncB7-2BO0xkGIadS_66eeY5rbxsxeqjzSq_Ks99-ouO_E7DPz9-dhbxxjXlyFPS0BDJsLymgsMYGsiPC1b8pdl6hN4sNxWZKfBe0nFqm0yUOPdH1Bp14_u53YU26HEjg_DReMD4jUG0qCGn5g5pgBdjt_TRjC-8s3z7OZOYCiAADGYkyu2JLaQ9aIffmfl9Jflx9pMsm5am6lXvKSyyROdoXp6ek&quot;);"></div>
+<div class="w-full px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-8 max-w-container-max mx-auto relative z-10">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">VetFlow AI</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-80">© 2024 VetFlow AI. Clinical Precision. Empathetic Care.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Support</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Security</a>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-white border border-outline-variant/30 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer shadow-sm">
+<span class="material-symbols-outlined text-lg text-primary">public</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-white border border-outline-variant/30 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer shadow-sm">
+<span class="material-symbols-outlined text-lg text-primary">help_center</span>
+</div>
+</div>
+</div>
+</footer>
+<script class="">
+    // Entrance Animations on Scroll
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.entrance-reveal').forEach(el => observer.observe(el));
+
+    // Micro-interactions for buttons
+    document.querySelectorAll('button').forEach(button => {
+        button.addEventListener('mousedown', () => {
+            button.classList.add('scale-95');
+        });
+        button.addEventListener('mouseup', () => {
+            button.classList.remove('scale-</script>
+
+</body></html>

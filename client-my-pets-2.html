@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VetFlow OS - My Pets</title>
+<!-- Tailwind CSS with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Geist for typography -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#006a63",
+                "on-tertiary-fixed-variant": "#364c37",
+                "tertiary-fixed-dim": "#b3cdb2",
+                "inverse-primary": "#80d5cb",
+                "secondary-fixed": "#ffddb8",
+                "on-background": "#191c1e",
+                "surface": "#f7f9fb",
+                "on-surface": "#191c1e",
+                "surface-variant": "#e0e3e5",
+                "primary-fixed": "#9cf2e8",
+                "on-secondary-fixed-variant": "#653e00",
+                "primary": "#005c55",
+                "surface-container-low": "#f2f4f6",
+                "background": "#f7f9fb",
+                "secondary-container": "#fea619",
+                "on-surface-variant": "#3e4947",
+                "surface-container": "#eceef0",
+                "error": "#ba1a1a",
+                "on-error-container": "#93000a",
+                "tertiary-fixed": "#cfeacd",
+                "primary-fixed-dim": "#80d5cb",
+                "on-tertiary-fixed": "#0a200e",
+                "inverse-surface": "#2d3133",
+                "tertiary-container": "#586f58",
+                "surface-container-lowest": "#ffffff",
+                "inverse-on-surface": "#eff1f3",
+                "on-primary-fixed-variant": "#00504a",
+                "surface-container-highest": "#e0e3e5",
+                "error-container": "#ffdad6",
+                "on-tertiary-container": "#d6f1d4",
+                "on-tertiary": "#ffffff",
+                "on-error": "#ffffff",
+                "outline": "#6e7977",
+                "on-secondary-fixed": "#2a1700",
+                "surface-container-high": "#e6e8ea",
+                "outline-variant": "#bdc9c6",
+                "on-primary-container": "#a3faef",
+                "tertiary": "#405741",
+                "on-primary-fixed": "#00201d",
+                "on-primary": "#ffffff",
+                "surface-dim": "#d8dadc",
+                "primary-container": "#0f766e",
+                "secondary": "#855300",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#f7f9fb",
+                "secondary-fixed-dim": "#ffb95f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "2xl": "1rem",
+                "3xl": "1.5rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "unit": "8px",
+                "margin-mobile": "16px",
+                "container-max": "1280px",
+                "margin-desktop": "48px",
+                "gutter": "24px"
+            },
+            "fontFamily": {
+                "headline-lg": ["Geist"],
+                "body-lg": ["Geist"],
+                "label-md": ["Geist"],
+                "label-sm": ["Geist"],
+                "headline-xl-mobile": ["Geist"],
+                "headline-xl": ["Geist"],
+                "headline-md": ["Geist"],
+                "body-md": ["Geist"]
+            },
+            "fontSize": {
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #f7f9fb;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .identity-badge {
+            background: #ffffff;
+            border: 1px solid #e0e3e5;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .identity-badge:hover {
+            box-shadow: 0 20px 40px -12px rgba(0, 92, 85, 0.08);
+            transform: translateY(-4px);
+            border-color: #0f766e;
+        }
+
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .organic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .organic-shape {
+            position: absolute;
+            background: #0f766e;
+            opacity: 0.02;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph 25s linear infinite alternate;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: translate(0, 0) scale(1); }
+            100% { border-radius: 60% 40% 30% 70% / 50% 60% 40% 60%; transform: translate(30px, 30px) scale(1.05); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bdc9c6; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #006a63; }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- Organic Background Motif -->
+<div class="organic-bg">
+<div class="organic-shape w-[800px] h-[800px] -top-40 -left-40"></div>
+<div class="organic-shape w-[500px] h-[500px] bottom-0 right-0" style="animation-delay: -7s;"></div>
+</div>
+<!-- SideNavBar (Desktop Anchor) -->
+<aside class="hidden lg:flex flex-col h-screen sticky top-0 w-64 py-8 px-4 gap-4 bg-surface-container-low dark:bg-surface-dim shadow-sm z-30">
+<div class="mb-8 px-4">
+<h1 class="font-headline-md text-headline-md font-black text-primary">VetFlow OS</h1>
+<p class="text-on-surface-variant font-label-md text-label-md opacity-60">Clinical Portal</p>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary rounded-xl font-bold transition-all duration-200 shadow-sm" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label-md text-label-md">My Pets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Medical Records</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Billing</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 h-20 bg-surface-bright/80 backdrop-blur-md border-b border-outline-variant z-20 sticky top-0">
+<div class="flex items-center gap-4">
+<span class="lg:hidden material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">My Pets</h2>
+</div>
+<div class="flex items-center gap-6">
+<button class="hidden md:flex items-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded-xl font-label-md text-label-md hover:brightness-110 active:scale-[0.98] transition-all shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                    Register New Pet
+                </button>
+<div class="flex items-center gap-2">
+<button class="p-2.5 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2.5 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant ml-2">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3q0OM1N2UIgaFsde6QyT5P0aP-A9d076gZRb77v536LJ3VwEMrcJfn9gFiU0iUqIk4Ecuz292G922mPpWU8j4eZlA0nQwCeKvbDhl2unk2SOJObpQV3ZAZXV0mztemZE_WichNvJKXxjcj7vuTADhJ_GzXAlBX-UXFkNdJBRLPfGgwcZ67weyuU1d8eUJOYob0i-zm1QCHHM-S0l6lj8cYwAcW3TCFMaHuPp-qt39MhMNZ41t_pSHorBTWqiBWC7pQgIMSzLPcGE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-10 pt-12 pb-24">
+<div class="max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface mb-3">Companion Registry</h3>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-2xl opacity-75 leading-relaxed">Centralized identification and demographic management for clinical patients within the VetFlow ecosystem.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline/50">search</span>
+<input class="pl-12 pr-4 py-3.5 bg-surface-container-low border-none rounded-2xl w-80 focus:ring-2 focus:ring-primary/20 font-label-md text-label-md outline-none transition-all placeholder:text-outline/40" placeholder="Search companion records..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Identity Badge Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-10">
+<!-- Identity Badge 1: Bruno -->
+<article class="identity-badge rounded-3xl flex flex-col shadow-sm">
+<div class="flex flex-1 min-h-[300px]">
+<!-- Visual Side -->
+<div class="w-2/5 relative">
+<img alt="Bruno - Golden Retriever" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsinveJgXfL6Cb70oUVw-3j_RmZByq0mfyKFs_AElcFy5qZFDe1GRvMGVHHspNhIqIeAq-bBkcf8JGlLk4kths24CJ-SifZghknmLepjzVUKTIyRQLUKNDum-8HXhx33Yk9spPzq09-B2wlYQYnPfGFoGgN0tgWEPfS_27FAjcZxKjorcAAxIuaTacoMbWxv-3gwLmOsDRUBMa8Ci1TWtTNyzUeSKGui12a2wUWa-LvNrY-rX8vVrnZrlI"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10"></div>
+<div class="absolute top-6 left-6">
+<span class="px-3 py-1.5 bg-primary/90 backdrop-blur-md text-on-primary rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">In Registry</span>
+</div>
+</div>
+<!-- Data Side -->
+<div class="w-3/5 p-10 flex flex-col">
+<div class="mb-8">
+<h4 class="font-headline-lg text-headline-lg text-primary mb-1">Bruno</h4>
+<p class="text-on-surface-variant font-label-md text-label-md tracking-wide opacity-60 uppercase">Golden Retriever</p>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-6 flex-1">
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Age</span>
+<span class="font-body-md text-on-surface font-medium">3 Years, 4 Mos</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Status</span>
+<span class="font-body-md text-on-surface font-medium">Neutered</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Gender</span>
+<span class="font-body-md text-on-surface font-medium">Male</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Registered</span>
+<span class="font-body-md text-on-surface font-medium">15 Nov 2023</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Integrated Action Bar -->
+<div class="glass-overlay px-10 py-5 flex items-center justify-between border-t border-outline-variant/30">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-primary">vaccines</span>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-secondary">history</span>
+</div>
+</div>
+<button class="bg-primary/5 hover:bg-primary text-primary hover:text-on-primary px-6 py-2.5 rounded-2xl font-label-md text-label-md transition-all duration-300 flex items-center gap-2 group" onclick="document.getElementById('edit-identity-modal').classList.remove('hidden')">
+                                Identity Details
+                                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+</article>
+<!-- Identity Badge 2: Luna -->
+<article class="identity-badge rounded-3xl flex flex-col shadow-sm">
+<div class="flex flex-1 min-h-[300px]">
+<!-- Visual Side -->
+<div class="w-2/5 relative">
+<img alt="Luna - Tabby Cat" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLs0HZ7N7KrzNY1dR3Syq7Lux0_s05Qo8k0NDOp9nUO6McHIboxv8TgxgBy0mEDsAQeVHjUHxVNY859oxvt4B7YW5R9isB9XaVFvILpMO9DlBEai1cxZjwAjUvmu6ziRm9SMRtmaMxmmKemQb9csd0P5-Y-PAb2ypk1qM0plApPhIn0fYsCmUReQR-mPJkX62j1IlotUGgVojhGHUk9yGZ7sMTKn2Pq68Vtm_sOc5Lq0gdCi3qNiGgg7n40"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10"></div>
+<div class="absolute top-6 left-6">
+<span class="px-3 py-1.5 bg-primary/90 backdrop-blur-md text-on-primary rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">In Registry</span>
+</div>
+</div>
+<!-- Data Side -->
+<div class="w-3/5 p-10 flex flex-col">
+<div class="mb-8">
+<h4 class="font-headline-lg text-headline-lg text-primary mb-1">Luna</h4>
+<p class="text-on-surface-variant font-label-md text-label-md tracking-wide opacity-60 uppercase">Tabby Cat</p>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-6 flex-1">
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Age</span>
+<span class="font-body-md text-on-surface font-medium">2 Years, 8 Mos</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Status</span>
+<span class="font-body-md text-on-surface font-medium">Spayed</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Gender</span>
+<span class="font-body-md text-on-surface font-medium">Female</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Registered</span>
+<span class="font-body-md text-on-surface font-medium">05 Jan 2024</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Integrated Action Bar -->
+<div class="glass-overlay px-10 py-5 flex items-center justify-between border-t border-outline-variant/30">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-primary">vaccines</span>
+</div>
+</div>
+<button class="bg-primary/5 hover:bg-primary text-primary hover:text-on-primary px-6 py-2.5 rounded-2xl font-label-md text-label-md transition-all duration-300 flex items-center gap-2 group" onclick="document.getElementById('edit-identity-modal').classList.remove('hidden')">
+                                Identity Details
+                                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+</article>
+<!-- Identity Badge 3: Oliver -->
+<article class="identity-badge rounded-3xl flex flex-col shadow-sm">
+<div class="flex flex-1 min-h-[300px]">
+<!-- Visual Side -->
+<div class="w-2/5 relative">
+<img alt="Oliver - Holland Lop Rabbit" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsp8xH6G4n8rPXc0HUt0-x-I94bezQyk4aGqIv29rW8jyQ5BcIAKAdR5DlH2zHThhSRWLy16xS_UpHWBY1ZZ1SoEGXQHY_PiZPU9ZQJ9TgU8Q0XokVzndg67sERTk1X0UP_63zHLKynr3y8vPLoS2z896ruOG-e7yB7mr5TxKF-6vRR66aWBaSUJU3KnkQSTH0eYhma6LfiXcRrKTVYdZVMJo3W9KxRNNj-RelXMdJf1ILgUXT4Yv_IuQw"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10"></div>
+<div class="absolute top-6 left-6">
+<span class="px-3 py-1.5 bg-primary/90 backdrop-blur-md text-on-primary rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">In Registry</span>
+</div>
+</div>
+<!-- Data Side -->
+<div class="w-3/5 p-10 flex flex-col">
+<div class="mb-8">
+<h4 class="font-headline-lg text-headline-lg text-primary mb-1">Oliver</h4>
+<p class="text-on-surface-variant font-label-md text-label-md tracking-wide opacity-60 uppercase">Holland Lop Rabbit</p>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-6 flex-1">
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Age</span>
+<span class="font-body-md text-on-surface font-medium">1 Year, 2 Mos</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Status</span>
+<span class="font-body-md text-on-surface font-medium">Intact</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Gender</span>
+<span class="font-body-md text-on-surface font-medium">Male</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Registered</span>
+<span class="font-body-md text-on-surface font-medium">22 Mar 2024</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Integrated Action Bar -->
+<div class="glass-overlay px-10 py-5 flex items-center justify-between border-t border-outline-variant/30">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-primary">star</span>
+</div>
+</div>
+<button class="bg-primary/5 hover:bg-primary text-primary hover:text-on-primary px-6 py-2.5 rounded-2xl font-label-md text-label-md transition-all duration-300 flex items-center gap-2 group" onclick="document.getElementById('edit-identity-modal').classList.remove('hidden')">
+                                Identity Details
+                                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+</article>
+<!-- Identity Badge 4: Milo -->
+<article class="identity-badge rounded-3xl flex flex-col shadow-sm">
+<div class="flex flex-1 min-h-[300px]">
+<!-- Visual Side -->
+<div class="w-2/5 relative">
+<img alt="Milo - Maine Coon" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtJX6JishooR2vRhqJnmKmm3MN3Ogc9hIHESUTAbVimMk6sAdtjFaIFuF9CLCTYIlfGgMmbVWNLtMiuljnOuYLCPD37m7ujr6bUYeg9YaZYXTMlFjw_upZ0R85mds5-5PqbdBU4lO-bAXKGRT76NhYxLX3f1Pg7L7nKlgYvOAujeqsUF2FyNhhF5zQaQ4bo2jOd9GZAQBKGlrDfO_c9Bujri-ynuHkpDzfDQx76cmlizzcZvBhGL5AD0bQ"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10"></div>
+<div class="absolute top-6 left-6">
+<span class="px-3 py-1.5 bg-primary/90 backdrop-blur-md text-on-primary rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">In Registry</span>
+</div>
+</div>
+<!-- Data Side -->
+<div class="w-3/5 p-10 flex flex-col">
+<div class="mb-8">
+<h4 class="font-headline-lg text-headline-lg text-primary mb-1">Milo</h4>
+<p class="text-on-surface-variant font-label-md text-label-md tracking-wide opacity-60 uppercase">Maine Coon Cat</p>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-6 flex-1">
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Age</span>
+<span class="font-body-md text-on-surface font-medium">5 Years, 1 Mo</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Status</span>
+<span class="font-body-md text-on-surface font-medium">Neutered</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Gender</span>
+<span class="font-body-md text-on-surface font-medium">Male</span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/10 pl-4">
+<span class="text-[10px] text-outline font-black uppercase tracking-widest mb-1 opacity-50">Registered</span>
+<span class="font-body-md text-on-surface font-medium">10 Feb 2024</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Integrated Action Bar -->
+<div class="glass-overlay px-10 py-5 flex items-center justify-between border-t border-outline-variant/30">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-primary">monitoring</span>
+</div>
+</div>
+<button class="bg-primary/5 hover:bg-primary text-primary hover:text-on-primary px-6 py-2.5 rounded-2xl font-label-md text-label-md transition-all duration-300 flex items-center gap-2 group" onclick="document.getElementById('edit-identity-modal').classList.remove('hidden')">
+                                Identity Details
+                                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+</article>
+</div>
+<!-- Minimalist Pagination -->
+<div class="mt-20 flex items-center justify-center gap-2">
+<button class="w-12 h-12 flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md shadow-lg shadow-primary/20 rounded-2xl">1</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-2xl hover:bg-surface-container transition-colors text-on-surface-variant font-label-md text-label-md">2</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-2xl hover:bg-surface-container transition-colors text-on-surface-variant font-label-md text-label-md">3</button>
+<span class="px-2 text-outline/20">/</span>
+<button class="flex items-center gap-2 px-6 h-12 rounded-2xl hover:bg-primary/5 transition-all text-primary font-label-md text-label-md group">
+                        Next Record
+                        <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+<!-- Footer Architectural Accent -->
+<footer class="mt-32 flex flex-col md:flex-row items-center justify-between border-t border-outline-variant/40 pt-10 text-outline gap-6">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-primary/40 animate-pulse"></span>
+<p class="font-label-sm text-label-sm tracking-[0.2em] opacity-40 uppercase">VETFLOW OS • CLINICAL REGISTRY v4.2.0</p>
+</div>
+<div class="flex gap-10">
+<span class="font-label-sm text-label-sm hover:text-primary cursor-pointer transition-colors opacity-50 hover:opacity-100">Privacy Policy</span>
+<span class="font-label-sm text-label-sm hover:text-primary cursor-pointer transition-colors opacity-50 hover:opacity-100">Compliance</span>
+<span class="font-label-sm text-label-sm hover:text-primary cursor-pointer transition-colors opacity-50 hover:opacity-100">System Health</span>
+</div>
+</footer>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation Shell -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full h-20 bg-surface-container-lowest flex items-center justify-around border-t border-outline-variant/30 z-40 backdrop-blur-xl bg-opacity-90">
+<button class="flex flex-col items-center gap-1.5 text-on-surface-variant/60">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[24px]" style='font-variation-settings: "FILL" 1;'>pets</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">My Pets</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 text-on-surface-variant/60">
+<span class="material-symbols-outlined text-[24px]">description</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Records</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 text-on-surface-variant/60">
+<span class="material-symbols-outlined text-[24px]">event</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Appts</span>
+</button>
+</nav>
+<!-- Modal Implementation -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 hidden" id="edit-identity-modal">
+<div class="absolute inset-0 bg-on-surface/60 backdrop-blur-md" onclick="this.parentElement.classList.add('hidden')"></div>
+<div class="relative bg-surface-container-lowest w-full max-w-4xl rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col md:flex-row h-auto md:h-[650px]">
+<div class="w-full md:w-2/5 h-64 md:h-full relative">
+<img alt="Pet Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsinveJgXfL6Cb70oUVw-3j_RmZByq0mfyKFs_AElcFy5qZFDe1GRvMGVHHspNhIqIeAq-bBkcf8JGlLk4kths24CJ-SifZghknmLepjzVUKTIyRQLUKNDum-8HXhx33Yk9spPzq09-B2wlYQYnPfGFoGgN0tgWEPfS_27FAjcZxKjorcAAxIuaTacoMbWxv-3gwLmOsDRUBMa8Ci1TWtTNyzUeSKGui12a2wUWa-LvNrY-rX8vVrnZrlI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-10 left-10">
+<h3 class="text-white font-headline-xl text-headline-xl mb-1">Bruno</h3>
+<p class="text-white/80 font-body-lg tracking-wide uppercase text-sm">Golden Retriever</p>
+</div>
+</div>
+<div class="w-full md:w-3/5 p-10 md:p-16 flex flex-col">
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-primary mb-3">Edit Identity</h2>
+<p class="text-on-surface-variant font-body-md opacity-60 leading-relaxed">Update the official registry records. Changes are reflected across all clinical modules.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 flex-1">
+<div class="flex flex-col gap-2.5">
+<label class="text-[10px] uppercase tracking-[0.2em] text-outline/60 font-black">Official Name</label>
+<input class="px-5 py-4 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" type="text" value="Bruno"/>
+</div>
+<div class="flex flex-col gap-2.5">
+<label class="text-[10px] uppercase tracking-[0.2em] text-outline/60 font-black">Breed / Specie</label>
+<input class="px-5 py-4 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" type="text" value="Golden Retriever"/>
+</div>
+<div class="flex flex-col gap-2.5">
+<label class="text-[10px] uppercase tracking-[0.2em] text-outline/60 font-black">Current Age</label>
+<input class="px-5 py-4 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" type="text" value="3 Years, 4 Mos"/>
+</div>
+<div class="flex flex-col gap-2.5">
+<label class="text-[10px] uppercase tracking-[0.2em] text-outline/60 font-black">Sex / Status</label>
+<input class="px-5 py-4 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" type="text" value="Male, Neutered"/>
+</div>
+<div class="flex flex-col gap-2.5 md:col-span-2">
+<label class="text-[10px] uppercase tracking-[0.2em] text-outline/60 font-black">Registration Timestamp</label>
+<input class="px-5 py-4 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md" type="text" value="Nov 15, 2023"/>
+</div>
+</div>
+<div class="mt-16 flex items-center justify-end gap-6">
+<button class="px-8 py-4 text-on-surface-variant font-label-md hover:bg-surface-container rounded-2xl transition-all" onclick="document.getElementById('edit-identity-modal').classList.add('hidden')">Discard Changes</button>
+<button class="px-12 py-4 bg-primary text-on-primary font-label-md rounded-2xl shadow-xl shadow-primary/20 hover:brightness-110 active:scale-[0.98] transition-all">Commit Updates</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

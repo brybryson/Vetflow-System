@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book Appointment | VetFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #f7f9fb;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { height: 4px; width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #005c55; border-radius: 10px; }
+
+        .fluid-bg {
+            background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLuUomlePpvtDDSNKviBqBMH9nZFPIyAH5nvbcKk5cuGEGiCjq8bjwAfhUJge_cNqrru8rhZpCoKxa9Cb3rAYuWjBlozUxvzdURXVc91KR-oZLFFsMGQHlki-yTdiBaPdcHaaA5SRI8Q99Oaf_syNE2tScy2M7QzR0uJUaRIzdzbfxBbxTlUAbE66R3WfZVnoVgI1NYFF6YRDBAYTrjQnkAtGcAwWJoat10mu9Vug5sbHu258lZhSt3rxNk');
+            background-repeat: repeat;
+            background-size: 600px;
+            opacity: 0.3;
+        }
+
+        .sidebar-transition { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sidebar-collapsed { width: 80px; }
+        .sidebar-collapsed .nav-text, .sidebar-collapsed .sidebar-header-text, .sidebar-collapsed .emergency-text { display: none; }
+        .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+        .main-transition { transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .main-collapsed { margin-left: 80px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#005c55",
+                        "primary-container": "#0f766e",
+                        "on-primary": "#ffffff",
+                        "secondary": "#855300",
+                        "secondary-container": "#fea619",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#3e4947",
+                        "outline": "#6e7977",
+                        "outline-variant": "#bdc9c6",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#cfeacd",
+                        "on-tertiary-fixed": "#0a200e"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-desktop": "48px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface overflow-x-hidden">
+<!-- Collapsible Side Navigation -->
+<aside class="hidden md:flex flex-col py-8 h-screen w-64 fixed left-0 top-0 bg-surface border-r border-outline-variant z-40 sidebar-transition" id="sidebar">
+<div class="px-6 mb-10 flex items-center justify-between">
+<div class="sidebar-header-text overflow-hidden whitespace-nowrap">
+<h1 class="font-bold text-xl text-primary tracking-tight">VetFlow Portal</h1>
+<p class="text-xs text-on-surface-variant opacity-70">Clinical Excellence</p>
+</div>
+<button class="p-2 hover:bg-surface-variant/50 rounded-lg transition-colors" onclick="toggleSidebar()">
+<span class="material-symbols-outlined" id="collapse-icon">menu_open</span>
+</button>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="nav-item flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-variant/50 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3">home</span>
+<span class="nav-text font-medium text-sm">Home</span>
+</a>
+<a class="nav-item flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined mr-3">pets</span>
+<span class="nav-text font-medium text-sm">My Pets</span>
+</a>
+<a class="nav-item flex items-center px-6 py-3 text-primary bg-primary-container/10 font-bold border-r-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="nav-text font-medium text-sm">Bookings</span>
+</a>
+<a class="nav-item flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="nav-text font-medium text-sm">Medical Records</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 px-2 bg-error text-on-error rounded-xl font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all shadow-lg shadow-error/20 overflow-hidden">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+<span class="emergency-text whitespace-nowrap">Emergency</span>
+</button>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-container-max mx-auto md:pl-72 transition-all duration-300" id="header-container">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold text-primary">VetFlow</span>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Pets</a>
+<a class="text-sm font-bold text-primary border-b-2 border-primary pb-1" href="#">Appointments</a>
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-primary/5 rounded-full">notifications</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfgkcScrExjVRyHvQKYur1tT6D10rUR7CWQphc3lzkjOp14RGXVpNQBKQACVaLOaBTsossPNlh22jR9DO1h1CX0mndcet3rVKGtzm8KTorvFKIhOPJkGQlj0F06K9scwEer6C-zYJYNE2IwEeCD8ccivqdqAv_pIqLCBXTEoCBxLn84A2yairQobPtTplVWzM2PITYJVOW0MVN8U5nDbuoxfcWHFV1q-otty0f_W7qm3Jhajm5vp9YsrWZ9Kf5i1tU5Y9pvzsEzhk"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative min-h-screen pt-24 pb-20 md:ml-64 px-4 md:px-margin-desktop main-transition" id="main-content">
+<div class="fixed inset-0 pointer-events-none fluid-bg z-0"></div>
+<div class="relative z-10 max-w-6xl mx-auto">
+<!-- Page Header -->
+<div class="mb-8">
+<h2 class="text-4xl font-bold text-on-surface mb-2">Book an Appointment</h2>
+<p class="text-lg text-on-surface-variant">Intake Engine: Streamlined clinical scheduling.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- 3-Step Wizard -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Step 1: Select Patient -->
+<section class="bg-surface-container-lowest/50 p-6 rounded-3xl border border-outline-variant/40" id="step-1">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm">1</span>
+                            Select Patient
+                        </h3>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> Add Pet
+                        </button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+<button class="pet-card group bg-surface-container-lowest border-2 border-primary p-3 rounded-2xl text-left transition-all hover:shadow-md ring-2 ring-primary/10" onclick="selectPet('Bailey', 'Golden Retriever', 'https://lh3.googleusercontent.com/aida-public/AB6AXuDop67HyqIDgq9g_xNQEpMrzE57qhs9yW90MuZBI5mMMalLzknx0vqxKNr4k0Jjww0H08TKMC-ES4mDqsZuch0CJSEECcjn-oElZIs2mfMMwq2qPygJKBKJTLw6MFl6JVNHvdWCwIpoonGYr03S00NGe-28o1q2AuxATM6OaxSBJDT8f777wHPI9yf6UV6VCdq5DvQGEk_bhgDImlrH9Sg_JAi86LKCac2Tn0y-WioDWkPqzuav6VFccfObbZLkq1j3Nb4qCzlr6i4')">
+<img alt="Bailey" class="w-full aspect-square rounded-xl object-cover mb-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDop67HyqIDgq9g_xNQEpMrzE57qhs9yW90MuZBI5mMMalLzknx0vqxKNr4k0Jjww0H08TKMC-ES4mDqsZuch0CJSEECcjn-oElZIs2mfMMwq2qPygJKBKJTLw6MFl6JVNHvdWCwIpoonGYr03S00NGe-28o1q2AuxATM6OaxSBJDT8f777wHPI9yf6UV6VCdq5DvQGEk_bhgDImlrH9Sg_JAi86LKCac2Tn0y-WioDWkPqzuav6VFccfObbZLkq1j3Nb4qCzlr6i4"/>
+<div class="flex justify-between items-center">
+<div>
+<p class="font-bold text-sm">Bailey</p>
+<p class="text-xs text-on-surface-variant">Dog</p>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+</div>
+</button>
+<button class="pet-card group bg-surface-container-lowest border-2 border-outline-variant p-3 rounded-2xl text-left transition-all hover:border-primary/50" onclick="selectPet('Luna', 'Ragdoll', 'https://lh3.googleusercontent.com/aida-public/AB6AXuC5153eHzhAVPvlRNKqcweNaQwtZMQCp5bhOwV6ClytR9s_SlKmBmBXrWCqd0HECjOPULc89RumrGjlN0BAFfu40gUeDgpHt_p0sG_JmyNqJdVQsH_PFYIzDJG1QrYc92XnIOJLJm2uivb6N20V1fCdoDRqEAXMXR8IbRMDUqR1HI-lPc5O_p1U5uYB09eVkSwYHcM2rX95BcLXhtftE2q_Pgt423LvYmGJzpXhG32BNqfM0HlP_x0t8_FYIJZN2Pu1XTtmyqPOBls')">
+<img alt="Luna" class="w-full aspect-square rounded-xl object-cover mb-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5153eHzhAVPvlRNKqcweNaQwtZMQCp5bhOwV6ClytR9s_SlKmBmBXrWCqd0HECjOPULc89RumrGjlN0BAFfu40gUeDgpHt_p0sG_JmyNqJdVQsH_PFYIzDJG1QrYc92XnIOJLJm2uivb6N20V1fCdoDRqEAXMXR8IbRMDUqR1HI-lPc5O_p1U5uYB09eVkSwYHcM2rX95BcLXhtftE2q_Pgt423LvYmGJzpXhG32BNqfM0HlP_x0t8_FYIJZN2Pu1XTtmyqPOBls"/>
+<p class="font-bold text-sm">Luna</p>
+<p class="text-xs text-on-surface-variant">Cat</p>
+</button>
+<button class="pet-card group bg-surface-container-lowest border-2 border-outline-variant p-3 rounded-2xl text-left transition-all hover:border-primary/50" onclick="selectPet('Cooper', 'Beagle', 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvdsrtJf-Pag9Jg_akFEW-7o_81QBFzEKm9-igPXJZZvsryYKB_3Ab3xCJ6XJTW5S2DG9NeJj5FAL_Ctn62haADdcHNfZ4XcRipjYdBIZnrC8aeYnIrBxW4mIq2qTpitp4l1rJlN-jNAG7whthrjnDgg1Tlu4mcMJWsTgvYDXKYBzjC_8f_R4GZybLGESGrtUJtxKiM8FuhlCGHEoYEiuh9tAYccCotofl4veZnTYQLNqfFi0Xuk6FTJNq2Q_B7eWS6C9e46jfr4w')">
+<img alt="Cooper" class="w-full aspect-square rounded-xl object-cover mb-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvdsrtJf-Pag9Jg_akFEW-7o_81QBFzEKm9-igPXJZZvsryYKB_3Ab3xCJ6XJTW5S2DG9NeJj5FAL_Ctn62haADdcHNfZ4XcRipjYdBIZnrC8aeYnIrBxW4mIq2qTpitp4l1rJlN-jNAG7whthrjnDgg1Tlu4mcMJWsTgvYDXKYBzjC_8f_R4GZybLGESGrtUJtxKiM8FuhlCGHEoYEiuh9tAYccCotofl4veZnTYQLNqfFi0Xuk6FTJNq2Q_B7eWS6C9e46jfr4w"/>
+<p class="font-bold text-sm">Cooper</p>
+<p class="text-xs text-on-surface-variant">Dog</p>
+</button>
+</div>
+</section>
+<!-- Step 2: Reason for Visit -->
+<section class="bg-surface-container-lowest/50 p-6 rounded-3xl border border-outline-variant/40" id="step-2">
+<h3 class="text-xl font-bold flex items-center gap-3 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm">2</span>
+                        Reason for Visit
+                    </h3>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="service-option cursor-pointer p-4 rounded-2xl border-2 border-primary bg-primary/5 transition-all" onclick="selectService('Routine Vaccination', '$45', '20 min')">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">vaccines</span>
+<span class="font-bold">Routine Vaccination</span>
+</div>
+<p class="text-xs text-on-surface-variant">Core boosters and wellness prevention.</p>
+</div>
+<div class="service-option cursor-pointer p-4 rounded-2xl border-2 border-outline-variant hover:border-primary/50 transition-all" onclick="selectService('General Consultation', '$85', '45 min')">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">medical_services</span>
+<span class="font-bold">General Consultation</span>
+</div>
+<p class="text-xs text-on-surface-variant">Comprehensive health assessment.</p>
+</div>
+<div class="service-option cursor-pointer p-4 rounded-2xl border-2 border-outline-variant hover:border-primary/50 transition-all" onclick="selectService('Dental Care', '$150+', '60 min')">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">dentistry</span>
+<span class="font-bold">Dental Care</span>
+</div>
+<p class="text-xs text-on-surface-variant">Cleaning and oral health check.</p>
+</div>
+<div class="service-option cursor-pointer p-4 rounded-2xl border-2 border-outline-variant hover:border-primary/50 transition-all" onclick="selectService('Surgery Follow-up', '$0', '30 min')">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">history_edu</span>
+<span class="font-bold">Surgery Follow-up</span>
+</div>
+<p class="text-xs text-on-surface-variant">Post-operative review and stitches.</p>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-xl">
+<label class="block text-sm font-bold mb-2">Additional Notes</label>
+<textarea class="w-full bg-white border-outline-variant rounded-xl text-sm focus:ring-primary focus:border-primary" placeholder="Describe any specific concerns..."></textarea>
+</div>
+</div>
+</section>
+<!-- Step 3: Time Slot Picker -->
+<section class="bg-surface-container-lowest/50 p-6 rounded-3xl border border-outline-variant/40" id="step-3">
+<h3 class="text-xl font-bold flex items-center gap-3 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm">3</span>
+                        Select Date &amp; Time
+                    </h3>
+<div class="flex flex-col md:flex-row gap-8">
+<div class="flex-1">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-bold">November 2024</h4>
+<div class="flex gap-1">
+<button class="material-symbols-outlined p-1 hover:bg-surface-variant rounded-md">chevron_left</button>
+<button class="material-symbols-outlined p-1 hover:bg-surface-variant rounded-md">chevron_right</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-on-surface-variant mb-2">
+<span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<div class="h-10 flex items-center justify-center text-xs opacity-20">30</div>
+<div class="h-10 flex items-center justify-center text-xs opacity-20">31</div>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">1</button>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">2</button>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">3</button>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">4</button>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">5</button>
+<button class="h-10 rounded-lg bg-primary text-on-primary font-bold shadow-md shadow-primary/20 text-xs">6</button>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">7</button>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">8</button>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">9</button>
+<button class="h-10 rounded-lg hover:bg-primary/10 text-xs">10</button>
+</div>
+</div>
+<div class="w-full md:w-64">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-bold">Clinic Hours</h4>
+<span class="text-[10px] bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full">08:00 - 17:00</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="time-btn p-2 border border-outline-variant rounded-xl text-xs hover:border-primary transition-all" onclick="selectTime('08:30 AM')">08:30 AM</button>
+<button class="time-btn p-2 border border-outline-variant rounded-xl text-xs hover:border-primary transition-all" onclick="selectTime('09:15 AM')">09:15 AM</button>
+<button class="time-btn p-2 bg-primary text-on-primary font-bold rounded-xl text-xs" onclick="selectTime('10:00 AM')">10:00 AM</button>
+<button class="time-btn p-2 border border-outline-variant rounded-xl text-xs hover:border-primary transition-all" onclick="selectTime('11:30 AM')">11:30 AM</button>
+<button class="p-2 bg-surface-variant text-on-surface-variant/30 rounded-xl text-xs cursor-not-allowed">12:30 PM</button>
+<button class="time-btn p-2 border border-outline-variant rounded-xl text-xs hover:border-primary transition-all" onclick="selectTime('02:00 PM')">02:00 PM</button>
+<button class="time-btn p-2 border border-outline-variant rounded-xl text-xs hover:border-primary transition-all" onclick="selectTime('03:30 PM')">03:30 PM</button>
+<button class="time-btn p-2 border border-outline-variant rounded-xl text-xs hover:border-primary transition-all" onclick="selectTime('04:45 PM')">04:45 PM</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Booking History Ledger -->
+<section class="bg-surface-container-lowest/50 p-6 rounded-3xl border border-outline-variant/40">
+<h3 class="text-xl font-bold flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">history</span>
+                        Booking History
+                    </h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="text-on-surface-variant border-b border-outline-variant/30">
+<th class="pb-3 font-bold">Date</th>
+<th class="pb-3 font-bold">Pet</th>
+<th class="pb-3 font-bold">Service</th>
+<th class="pb-3 font-bold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="py-4 font-medium">Oct 12, 2024</td>
+<td class="py-4">Bailey</td>
+<td class="py-4">Dental Cleaning</td>
+<td class="py-4 text-right">
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full text-[10px] font-bold">COMPLETED</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="py-4 font-medium">Sep 05, 2024</td>
+<td class="py-4">Luna</td>
+<td class="py-4">Annual Checkup</td>
+<td class="py-4 text-right">
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant rounded-full text-[10px] font-bold">NO-SHOW</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="py-4 font-medium">Aug 18, 2024</td>
+<td class="py-4">Cooper</td>
+<td class="py-4">Vaccinations</td>
+<td class="py-4 text-right">
+<span class="px-2 py-1 bg-error/10 text-error rounded-full text-[10px] font-bold">CANCELED</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Sidebar: Improved Summary -->
+<div class="lg:col-span-4 sticky top-24">
+<div class="glass-card rounded-[32px] p-8 shadow-2xl shadow-primary/5 border-primary/10 overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+<h3 class="text-2xl font-bold mb-8 flex items-center gap-2">
+                        Summary
+                        <span class="text-xs font-normal text-on-surface-variant px-2 py-1 bg-surface-container rounded-lg">Draft</span>
+</h3>
+<div class="space-y-8">
+<!-- Patient -->
+<div class="flex items-center gap-4">
+<img alt="Patient" class="w-16 h-16 rounded-2xl object-cover ring-4 ring-primary/5 shadow-sm" id="summary-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDop67HyqIDgq9g_xNQEpMrzE57qhs9yW90MuZBI5mMMalLzknx0vqxKNr4k0Jjww0H08TKMC-ES4mDqsZuch0CJSEECcjn-oElZIs2mfMMwq2qPygJKBKJTLw6MFl6JVNHvdWCwIpoonGYr03S00NGe-28o1q2AuxATM6OaxSBJDT8f777wHPI9yf6UV6VCdq5DvQGEk_bhgDImlrH9Sg_JAi86LKCac2Tn0y-WioDWkPqzuav6VFccfObbZLkq1j3Nb4qCzlr6i4"/>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Patient</p>
+<p class="font-bold text-lg" id="sum-pet">Bailey</p>
+<p class="text-xs text-on-surface-variant" id="sum-breed">Golden Retriever</p>
+</div>
+</div>
+<!-- Service Details -->
+<div class="space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Service &amp; Pricing</p>
+<p class="font-bold" id="sum-service">Routine Vaccination</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+<span class="text-xs text-on-surface-variant" id="sum-duration">20 min</span>
+</div>
+</div>
+<p class="text-xl font-bold text-primary" id="sum-price">$45.00</p>
+</div>
+<div class="p-4 bg-surface rounded-2xl border border-outline-variant/30">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">Scheduled Time</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">event</span>
+</div>
+<div>
+<p class="text-sm font-bold" id="sum-date">Wed, Nov 6, 2024</p>
+<p class="text-xs text-on-surface-variant" id="sum-time">at 10:00 AM</p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full py-4 bg-primary text-on-primary rounded-2xl font-bold shadow-xl shadow-primary/20 hover:bg-primary-container transition-all active:scale-[0.98] flex items-center justify-center gap-3" onclick="confirmBooking()">
+                                Confirm Appointment
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center mt-6 text-[10px] text-on-surface-variant leading-relaxed px-4">
+                                By confirming, you acknowledge our <a class="text-primary underline font-bold" href="#">24h Cancellation Policy</a>.
+                            </p>
+</div>
+</div>
+</div>
+<div class="mt-6 bg-tertiary-fixed text-on-tertiary-fixed p-4 rounded-2xl flex items-center gap-3 border border-tertiary-fixed/50">
+<span class="material-symbols-outlined text-primary text-xl">verified</span>
+<p class="text-xs leading-snug">Practitioner <strong>Dr. Sarah Jenkins</strong> is available for your selected time.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full py-8 mt-auto border-t border-outline-variant bg-surface-container-lowest relative z-10 md:pl-64 main-transition" id="footer">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-4 md:mb-0">
+<span class="text-lg font-bold text-primary">VetFlow</span>
+<p class="text-[10px] text-on-surface-variant mt-1 opacity-60">© 2024 VetFlow Clinical Systems. HIPAA Compliant.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-xs text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-xs text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+<a class="text-xs text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const main = document.getElementById('main-content');
+        const header = document.getElementById('header-container');
+        const footer = document.getElementById('footer');
+        const icon = document.getElementById('collapse-icon');
+
+        sidebar.classList.toggle('sidebar-collapsed');
+
+        if (sidebar.classList.contains('sidebar-collapsed')) {
+            main.style.marginLeft = '80px';
+            header.style.paddingLeft = '120px';
+            footer.style.paddingLeft = '80px';
+            icon.innerText = 'menu';
+        } else {
+            main.style.marginLeft = '256px'; // 64rem
+            header.style.paddingLeft = '288px'; // 72rem
+            footer.style.paddingLeft = '256px';
+            icon.innerText = 'menu_open';
+        }
+    }
+
+    function selectPet(name, breed, img) {
+        document.getElementById('sum-pet').innerText = name;
+        document.getElementById('sum-breed').innerText = breed;
+        document.getElementById('summary-img').src = img;
+
+        const cards = document.querySelectorAll('.pet-card');
+        cards.forEach(card => {
+            if(card.innerText.includes(name)) {
+                card.classList.add('border-primary', 'ring-2', 'ring-primary/10');
+                card.classList.remove('border-outline-variant');
+            } else {
+                card.classList.remove('border-primary', 'ring-2', 'ring-primary/10');
+                card.classList.add('border-outline-variant');
+            }
+        });
+    }
+
+    function selectService(name, price, duration) {
+        document.getElementById('sum-service').innerText = name;
+        document.getElementById('sum-price').innerText = price;
+        document.getElementById('sum-duration').innerText = duration;
+
+        const options = document.querySelectorAll('.service-option');
+        options.forEach(opt => {
+            if(opt.innerText.includes(name)) {
+                opt.classList.add('border-primary', 'bg-primary/5');
+                opt.classList.remove('border-outline-variant');
+            } else {
+                opt.classList.remove('border-primary', 'bg-primary/5');
+                opt.classList.add('border-outline-variant');
+            }
+        });
+    }
+
+    function selectTime(time) {
+        document.getElementById('sum-time').innerText = 'at ' + time;
+        const btns = document.querySelectorAll('.time-btn');
+        btns.forEach(btn => {
+            if(btn.innerText === time) {
+                btn.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+                btn.classList.remove('border-outline-variant');
+            } else {
+                btn.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+                btn.classList.add('border-outline-variant');
+            }
+        });
+    }
+
+    function confirmBooking() {
+        const pet = document.getElementById('sum-pet').innerText;
+        alert(`Booking Confirmed for ${pet}! Details sent to your email.`);
+    }
+</script>
+</body></html>

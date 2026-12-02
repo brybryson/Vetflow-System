@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VetFlow AI // Staff Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-fixed-variant": "#364c37",
+                    "on-background": "#191c1e",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "inverse-surface": "#2d3133",
+                    "secondary": "#855300",
+                    "error-container": "#ffdad6",
+                    "outline": "#6e7977",
+                    "inverse-primary": "#80d5cb",
+                    "tertiary-fixed-dim": "#b3cdb2",
+                    "primary-container": "#0f766e",
+                    "background": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "surface-dim": "#d8dadc",
+                    "secondary-container": "#fea619",
+                    "on-primary-fixed-variant": "#00504a",
+                    "tertiary-fixed": "#cfeacd",
+                    "on-secondary-container": "#684000",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "primary-fixed": "#9cf2e8",
+                    "outline-variant": "#bdc9c6",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary-fixed": "#00201d",
+                    "on-tertiary-fixed": "#0a200e",
+                    "secondary-fixed": "#ffddb8",
+                    "on-tertiary-container": "#d6f1d4",
+                    "on-surface-variant": "#3e4947",
+                    "on-error": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "on-secondary-fixed": "#2a1700",
+                    "tertiary": "#405741",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed-dim": "#80d5cb",
+                    "primary": "#005c55",
+                    "on-primary-container": "#a3faef",
+                    "surface-tint": "#006a63",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary-container": "#586f58",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "label-md": ["Geist"],
+                    "headline-xl-mobile": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "headline-md": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; background-color: #f7f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .organic-gradient { background: radial-gradient(circle at 10% 20%, rgba(15, 118, 110, 0.05) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(254, 166, 25, 0.03) 0%, transparent 40%); }
+        .active-tab-glow { position: relative; }
+        .active-tab-glow::after { content: ''; position: absolute; bottom: -18px; left: 0; width: 100%; height: 2px; background: #005c55; }
+    </style>
+</head>
+<body class="min-h-screen organic-gradient overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface shadow-sm sticky top-0 z-50">
+<nav class="flex justify-between items-center w-full px-margin-desktop py-4 mx-auto max-w-container-max">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">VetFlow AI Staff Portal</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Patients</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Inventory</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Schedule</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Team</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-primary-container/10 px-4 py-1.5 rounded-full">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary">System Status: Connected</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">account_circle</button>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12 space-y-24">
+<!-- Hero Section: 50/50 Split -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<!-- Left: Imagery & Triage -->
+<div class="relative group h-[500px]">
+<div class="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl transition-transform duration-700 group-hover:scale-[1.01]">
+<img class="w-full h-full object-cover" data-alt="A warm, professional portrait of a golden retriever and a grey tabby cat sitting side by side in a bright, modern veterinary clinic. The lighting is soft and natural, emphasizing the animals' healthy coats and calm expressions. The background is slightly blurred with soft clinical teal and sage green accents, evoking a sense of empathy and high-end medical care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ4Y14az5eAHqcjWJI6_mdkQ_CaZugKFErEr9CtFntoqLj-x_PH0-DEn7yObtnz_PKI1NtEO2Ht1fEZ-0I2UCxaZ4ZJBq3N2B1yUNvtYt2269xUPCeh-e7Xw9eqT0svLW7GWQHj38BWEFDgyUZWj5hfywVsgqmPU_r8R869ChL6LO_h9ruFkLRptLu9X55fne8REBlFjCP5lEmgTdtxZhx3L0XCa-WEdsPHDpz8HMwhUIVCZ9iworIDnsqqEAHboQd1JRjRz7IGzQ"/>
+</div>
+<!-- Glassmorphism Floater -->
+<div class="absolute top-8 right-8 glass-card p-6 rounded-2xl shadow-lg border border-white/40 flex items-center gap-4 animate-bounce hover:animate-none">
+<div class="bg-secondary-container p-3 rounded-xl text-on-secondary-container">
+<span class="material-symbols-outlined block">emergency</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Active Triage</p>
+<p class="font-headline-md text-headline-md font-bold text-on-surface">2 Pets Waiting</p>
+</div>
+</div>
+</div>
+<!-- Right: Login Card -->
+<div class="space-y-8">
+<div class="space-y-4">
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Less Paperwork.<br/><span class="text-primary">More Healing.</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">Access clinical decision support and automated charting for today's caseload.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm border border-outline-variant/30 space-y-6">
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1">Staff Email</label>
+<input class="w-full px-5 py-4 rounded-xl border-2 border-outline-variant focus:border-primary-container focus:ring-0 transition-all outline-none bg-surface" placeholder="dr.smith@vetflow.ai" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1">Password</label>
+<input class="w-full px-5 py-4 rounded-xl border-2 border-outline-variant focus:border-primary-container focus:ring-0 transition-all outline-none bg-surface" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-headline-md text-headline-md py-4 rounded-xl hover:scale-102 transition-transform duration-200 flex justify-center items-center gap-2 group">
+                        Launch Active Workspace
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant">Secure AES-256 Encrypted Portal</p>
+</div>
+</div>
+</section>
+<!-- Patient Records Section -->
+<section class="space-y-8">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daily Patient Queue</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">High-priority records requiring immediate review.</p>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1 hover:underline">
+                    View All Records <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Bruno -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/20 flex items-center gap-8 hover:shadow-md transition-shadow group">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A portrait of a cheerful Golden Retriever named Bruno, looking directly at the camera with a wagging tail. The setting is a clean, bright room with clinical teal walls in the distance. Professional lighting highlights his golden fur and warm eyes, fitting the VetFlow AI brand's empathetic yet clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdiWBvQlihwLt8yV-PyrFUFQoyJaI2CqGfya4lnPzcye6UaFPx-KZA5pt--NXGFV20YKuXYuf9mZqbJkOMGSP0FBR6aMDmaxcJoa4eAtpfAJV34k83Y2vAmF4vyLdX1HS2pR04jvdhlKnEeYprFJRSPTtQt5aml_qFI3keWZQxGFKdvGMh2HUmRrPBln74pkxNhYwi4OKyj52pso9gJljwPwjMps3iCDzpGY8rbMPcHKZUprGfKSA1JVDW7wqaZYDkavT8YBsB9fM"/>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Bruno</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Golden Retriever • 4 yrs • Scheduled for: Dental Cleaning</p>
+</div>
+<div class="flex gap-3">
+<span class="px-4 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Post-Op Clear</span>
+<span class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Room 04</span>
+</div>
+<button class="bg-surface p-3 rounded-xl text-primary border border-outline-variant/30 hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">folder_open</span>
+</button>
+</div>
+<!-- Luna -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/20 flex items-center gap-8 hover:shadow-md transition-shadow">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up photography of a sleek grey Tabby cat named Luna. The cat has bright green eyes and a contemplative expression. The background features subtle medicinal packaging in soft-focus clinical tones. The overall atmosphere is modern, sterile but friendly, with lighting that emphasizes the fine textures of the cat's fur." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2FQlA2b49G93Gsaq0ro2PbVebFjAa-_crIjBT9EYbELsy2bhS9H23U-Docnf6EGXjw4ZUywDt_2ro9jKlestP7v1o61NzZt4zq7acGQMbF5ha_ggAiqCNGXYdeW4Rhay0Q7UqdCTX1Mcmz0muHu2MFLY9MPtlmWm91ou-abakeKRAD2JQfmlZgDXwFFRoPuyVmEojp-agdobkfwNI4VAKCwOFGCZRrPM0ntRGD4TelcAqBycG0_kARYGP3Ai1no_TqpTiSgQqUWo"/>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Luna</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tabby Cat • 8 yrs • Scheduled for: Allergy Panel</p>
+</div>
+<div class="flex gap-3">
+<span class="px-4 py-1.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                            Penicillin Allergy
+                        </span>
+<span class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Room 02</span>
+</div>
+<button class="bg-surface p-3 rounded-xl text-primary border border-outline-variant/30 hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">folder_open</span>
+</button>
+</div>
+<!-- Oliver -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/20 flex items-center gap-8 hover:shadow-md transition-shadow">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A portrait of a small, fluffy Holland Lop Rabbit named Oliver with distinctive floppy ears. The rabbit is perched on a clean white examination table within a veterinary office. The background is a minimalist mix of wood and soft grey tones, accented by a single clinical teal element. Professional photography with high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ17DxO9cJ5HI9rDnMK3vl6yHmPXGck_ZKvmQlll--kStgBZmXKJbqBXlvon_ZBML_laed7vz5dFjYHwfbG1P5UfRijtYdxIpBMYxq2o653TbzUHlHQUPv8akfVB1lfqHLTgdyLTYhE_kutVwlQt8wvpEgjry9E4kWNP081EcDdlvyQGR_qSQXgsKEJq56mdqOK1F3vA_fyMTT8b-Y7yzQO_SdyfpKaWa_V1Ts-IQDrzAADuwrEU5az5aCNOhqTOaeU3PjfBq5hes"/>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Oliver</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Holland Lop Rabbit • 2 yrs • Scheduled for: General Checkup</p>
+</div>
+<div class="flex gap-3">
+<span class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Waiting: Lobby</span>
+</div>
+<button class="bg-surface p-3 rounded-xl text-primary border border-outline-variant/30 hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">folder_open</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Pharmacy & Logistics Bento -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-3">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Pharmacy Management Hub</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Automated inventory tracking and replenishment alerts.</p>
+</div>
+<!-- Critical Red -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] border-l-8 border-error shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-lg font-label-sm text-label-sm">OUT OF STOCK</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">Propofol</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Anesthesia Agent</p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex justify-between items-end">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Current Qty</p>
+<p class="font-headline-xl text-headline-xl text-error">0</p>
+</div>
+<button class="bg-error text-white px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-on-error-container transition-colors">Emergency Restock</button>
+</div>
+</div>
+<!-- Warning Orange -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] border-l-8 border-secondary shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-lg font-label-sm text-label-sm">LOW STOCK</span>
+<span class="material-symbols-outlined text-secondary">warning</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">Rabies Vaccines</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">General Prophylaxis</p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex justify-between items-end">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Current Qty</p>
+<p class="font-headline-xl text-headline-xl text-secondary">4</p>
+</div>
+<button class="border border-secondary text-secondary px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-secondary-fixed transition-colors">Approve Order</button>
+</div>
+</div>
+<!-- Success Teal -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] border-l-8 border-primary shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-lg font-label-sm text-label-sm">IN TRANSIT</span>
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">Surgical Gauze</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Consumable Goods</p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Current Qty</p>
+<p class="font-headline-xl text-headline-xl text-primary">12</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container italic font-medium">In Transit via n8n</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[70%]" id="delivery-progress"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Scheduling Dashboard -->
+<section class="bg-surface-container-lowest rounded-[2rem] border border-outline-variant/20 overflow-hidden shadow-sm">
+<div class="p-8 border-b border-outline-variant/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Weekly Clinical Timeline</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">November 11 — November 17</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-2xl">
+<button class="px-6 py-3 rounded-xl font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Mon</button>
+<button class="px-6 py-3 rounded-xl font-label-md text-label-md bg-white text-primary shadow-sm active-tab-glow">Tue</button>
+<button class="px-6 py-3 rounded-xl font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Wed</button>
+<button class="px-6 py-3 rounded-xl font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Thu</button>
+<button class="px-6 py-3 rounded-xl font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Fri</button>
+<button class="px-6 py-3 rounded-xl font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors opacity-50">Sat</button>
+<button class="px-6 py-3 rounded-xl font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors opacity-50">Sun</button>
+</div>
+</div>
+<div class="p-8 space-y-12 relative">
+<!-- Vertical Timeline Line -->
+<div class="absolute left-[110px] top-12 bottom-12 w-px bg-outline-variant/30"></div>
+<!-- Slot 1 -->
+<div class="flex items-start gap-12 group">
+<div class="w-16 pt-1 text-right shrink-0">
+<span class="font-label-md text-label-md text-on-surface font-bold">09:00 AM</span>
+</div>
+<div class="relative flex-1">
+<!-- Dot -->
+<div class="absolute -left-[53px] top-2 w-4 h-4 rounded-full border-4 border-white bg-primary-container shadow-sm group-hover:scale-125 transition-transform"></div>
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/20 hover:border-primary-container/50 transition-colors">
+<div class="flex justify-between items-center">
+<div>
+<h5 class="font-headline-md text-headline-md text-on-surface">Bruno</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Surgery • Dr. Aris</p>
+</div>
+<span class="bg-primary-container/10 text-primary px-4 py-2 rounded-xl font-label-sm text-label-sm">In Progress</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Slot 2 -->
+<div class="flex items-start gap-12 group">
+<div class="w-16 pt-1 text-right shrink-0">
+<span class="font-label-md text-label-md text-on-surface-variant">10:30 AM</span>
+</div>
+<div class="relative flex-1">
+<div class="absolute -left-[53px] top-2 w-4 h-4 rounded-full border-4 border-white bg-outline-variant shadow-sm group-hover:scale-125 transition-transform"></div>
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/20 hover:border-primary-container/50 transition-colors">
+<div class="flex justify-between items-center">
+<div>
+<h5 class="font-headline-md text-headline-md text-on-surface">Luna</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Consultation • Dr. Sarah</p>
+</div>
+<span class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-xl font-label-sm text-label-sm">Pending Arrival</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Slot 3 -->
+<div class="flex items-start gap-12 group">
+<div class="w-16 pt-1 text-right shrink-0">
+<span class="font-label-md text-label-md text-on-surface-variant">01:00 PM</span>
+</div>
+<div class="relative flex-1">
+<div class="absolute -left-[53px] top-2 w-4 h-4 rounded-full border-4 border-white bg-outline-variant shadow-sm group-hover:scale-125 transition-transform"></div>
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/20 hover:border-primary-container/50 transition-colors">
+<div class="flex justify-between items-center">
+<div>
+<h5 class="font-headline-md text-headline-md text-on-surface">Oliver</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Checkup • Dr. Aris</p>
+</div>
+<span class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-xl font-label-sm text-label-sm">Scheduled</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-highest mt-24">
+<div class="w-full px-margin-desktop py-gutter flex flex-col md:flex-row justify-between items-center gap-4 max-w-container-max mx-auto">
+<span class="font-label-md text-label-md font-bold text-on-surface dark:text-inverse-on-surface">© 2024 VetFlow AI. Clinical Precision. Empathetic Care.</span>
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-opacity opacity-80 hover:opacity-100" href="#">Support</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-opacity opacity-80 hover:opacity-100" href="#">Security Compliance</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for delivery progress
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.getElementById('delivery-progress');
+            if (progressBar) {
+                setTimeout(() => {
+                    progressBar.style.transition = 'width 2s cubic-bezier(0.4, 0, 0.2, 1)';
+                    progressBar.style.width = '85%';
+                }, 500);
+            }
+        });
+    </script>
+</body></html>

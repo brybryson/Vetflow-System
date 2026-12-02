@@ -1,0 +1,573 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#005c55",
+                        "primary-container": "#0f766e",
+                        "on-primary": "#ffffff",
+                        "secondary": "#855300",
+                        "secondary-container": "#fea619",
+                        "tertiary": "#405741",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#3e4947",
+                        "outline-variant": "#bdc9c6",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "4xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script>
+<style>
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-35px) rotate(8deg); }
+}
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(35px) rotate(-10deg); }
+}
+@keyframes float-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(30px, -45px) rotate(15deg); }
+}
+.floater {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+  animation: float 14s ease-in-out infinite;
+}
+.floater-reverse {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
+  animation: float-reverse 18s ease-in-out infinite;
+}
+.floater-drift {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.1;
+  animation: float-drift 22s ease-in-out infinite;
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+</style>
+</head><body class="bg-surface text-on-surface selection:bg-primary/20 selection:text-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="text-2xl font-extrabold text-primary flex items-center gap-2 tracking-tight">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+            VetFlow
+        </div>
+<div class="hidden lg:flex items-center gap-10">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-sm" href="#">Platform</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:text-primary transition-colors" href="#">Ambient SOAP</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:text-primary transition-colors" href="#">PIMS Sync</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:text-primary transition-colors" href="#">Velocity</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:text-primary transition-colors" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden sm:block text-on-surface-variant font-semibold text-sm hover:text-primary px-4 py-2 transition-colors">Log In</button>
+<button class="bg-primary text-on-primary font-bold text-sm px-7 py-3 rounded-full hover:bg-primary-container hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="relative z-10 pb-0">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden px-margin-desktop section-transition-teal">
+<div class="absolute inset-0 z-0 bg-pattern-vibrant"></div>
+<div class="relative z-10 max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="max-w-2xl">
+<h1 class="text-6xl lg:text-[80px] font-extrabold text-on-surface mb-8 leading-[0.95] tracking-tighter tracking-[-0.05em]">Where Every<br><span class="text-gradient">Tail Matters.</span></h1>
+<p class="text-xl text-on-surface-variant mb-12 max-w-lg leading-relaxed font-medium">
+                    The next-generation Operating System for veterinary clinics. Harmonize your medical records, streamline scheduling, and prioritize patient outcomes.
+                </p>
+<div class="flex flex-col sm:flex-row gap-5"><button class="bg-primary text-on-primary font-bold px-6 py-3 rounded-xl animate-pulse-soft hover:shadow-xl hover:-translate-y-1 active:scale-95 transition-all flex items-center justify-center gap-2 text-sm whitespace-nowrap"><span class="material-symbols-outlined text-xl">calendar_today</span>Book Appointment</button><button class="bg-white/40 backdrop-blur-md text-primary border-2 border-primary/10 font-bold px-6 py-3 rounded-xl hover:bg-white/80 hover:border-primary/30 hover:shadow-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-2 text-sm whitespace-nowrap"><span class="material-symbols-outlined text-xl">play_circle</span>Watch Tour</button></div>
+</div>
+<div class="relative hidden lg:block">
+<div class="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white/50 aspect-[4/5] transform hover:scale-[1.02] transition-transform duration-700">
+<img alt="Veterinary Clinic Hero" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuu3xkVdUVjPyDTRvC-bG2xXq67elYK8Lh5DieT--a03RASZInXjXI-X1h3lo2IXXpmvMH49qMY01quw2JwBmIqWGXWvvPLIYNCOo3DHgipcH4FtQuzzrCW93g13cbjM40oGLP_rHs6mEe0EvL53KxROZADeXz5jM0tEgGgZqtU89mBcEJ9uJsnLFQS7Q8mmAU9JicQpUd9cTDjZmxONEAsqgBEmLmj6NXRDMsDHGKC-8eRedE6cnLp9w">
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -top-10 -right-10 w-48 h-48 bg-secondary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -top-4 -left-8 z-20 bg-white/40 backdrop-blur-xl p-4 rounded-2xl shadow-xl border border-white/20 flex items-center gap-3"><span class="material-symbols-outlined text-primary animate-pulse">radio_button_checked</span><div class="flex flex-col"><span class="text-[10px] font-bold uppercase tracking-wider opacity-60">Active Module</span><span class="text-sm font-extrabold">AI-Powered SOAP Synthesis</span></div></div>
+<div class="absolute -bottom-4 -right-8 z-20 bg-primary text-on-primary p-4 rounded-2xl shadow-xl flex items-center gap-3"><span class="material-symbols-outlined">graphic_eq</span><div class="flex flex-col"><span class="text-[10px] font-bold uppercase tracking-wider opacity-70">Active Module</span><span class="text-sm font-extrabold">AI-Powered SOAP Synthesis</span></div></div></div>
+</div>
+</section>
+<!-- Compressed Metrics Bar -->
+<div class="bg-primary text-on-primary px-margin-desktop relative z-20 border-y border-white/5 shadow-2xl w-full py-24"><div class="max-w-container-max mx-auto flex flex-wrap justify-between items-center gap-8 md:gap-4">
+<div class="flex flex-col items-center gap-2 flex-1 justify-center md:border-r border-white/10 last:border-none px-4">
+<div class="font-black tracking-tighter text-6xl" data-count="150000">150k+</div>
+<div class="text-[10px] font-extrabold opacity-70 uppercase tracking-widest leading-tight text-center">Pets Treated</div>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 justify-center md:border-r border-white/10 last:border-none px-4">
+<div class="font-black tracking-tighter text-6xl">98%</div>
+<div class="text-[10px] font-extrabold opacity-70 uppercase tracking-widest leading-tight text-center">Uptime Reliability</div>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 justify-center md:border-r border-white/10 last:border-none px-4">
+<div class="font-black tracking-tighter text-6xl">2.4M</div>
+<div class="text-[10px] font-extrabold opacity-70 uppercase tracking-widest leading-tight text-center">Records Synced</div>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 justify-center px-4">
+<div class="font-black tracking-tighter text-6xl">4.9/5</div>
+<div class="text-[10px] font-extrabold opacity-70 uppercase tracking-widest leading-tight text-center">Client Satisfaction</div>
+</div>
+</div></div>
+<!-- Digital Health Record Section (Patient Intelligence) -->
+<section class="px-margin-desktop section-transition-coral relative overflow-hidden py-12">
+<div class="absolute inset-0 bg-pattern-vibrant opacity-5"></div>
+<div class="max-w-container-max mx-auto relative z-10">
+<div class="flex flex-col items-center text-center mb-24">
+<span class="text-secondary font-extrabold text-xs uppercase tracking-[0.3em] mb-4">Patient Intelligence</span>
+<h2 class="text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">Your Pet's Digital Health Record</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl font-medium leading-relaxed">A living profile that evolves with your companion. Access everything from puppy shots to senior care in one secure, intuitive vault.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+<!-- Large Card -->
+<div class="md:col-span-8 glass-card rounded-4xl p-10 lg:p-16 flex flex-col lg:flex-row gap-12 items-center overflow-hidden relative shadow-2xl">
+<div class="flex-1">
+<h3 class="text-3xl font-extrabold mb-6 tracking-tight">Holistic Patient Timelines</h3>
+<p class="text-on-surface-variant mb-10 leading-relaxed font-medium">Track medical events, surgical history, and behavioral notes with an interface designed for rapid clinical recall.</p>
+<ul class="space-y-5">
+<li class="flex items-center gap-4 font-bold text-sm text-primary">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-full">check</span> Automated vaccination alerts
+                            </li>
+<li class="flex items-center gap-4 font-bold text-sm text-primary">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-full">check</span> Real-time weight trend analysis
+                            </li>
+<li class="flex items-center gap-4 font-bold text-sm text-primary">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-full">check</span> Allergy &amp; intolerance tagging
+                            </li>
+</ul>
+</div>
+<div class="flex-1 w-full relative">
+<div class="bg-white rounded-3xl shadow-2xl border border-outline-variant/20 p-8 max-w-sm mx-auto transform rotate-2 hover:rotate-0 transition-transform duration-700">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl font-variation-settings-fill">pets</span>
+</div>
+<div>
+<div class="font-extrabold text-lg">Bailey</div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.1em]">Golden Retriever • 3y 4m</div>
+</div>
+</div>
+<div class="space-y-5">
+<div class="h-2.5 w-full bg-surface-variant/30 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4 rounded-full"></div>
+</div>
+<div class="p-4 bg-surface rounded-2xl flex justify-between items-center border border-outline-variant/10">
+<span class="font-bold text-xs uppercase">Rabies Vax</span>
+<span class="px-3 py-1 bg-primary text-on-primary text-[10px] rounded-full uppercase font-extrabold tracking-wider">Active</span>
+</div>
+<div class="p-4 bg-error/5 rounded-2xl flex justify-between items-center border border-error/10">
+<span class="font-bold text-xs text-error uppercase">Allergy: Penicillin</span>
+<span class="material-symbols-outlined text-error text-xl">warning</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Vertical Card -->
+<div class="md:col-span-4 bg-primary text-on-primary rounded-4xl p-12 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden relative group shadow-xl">
+<div class="absolute inset-0 bg-pattern-vibrant opacity-10 group-hover:opacity-20 transition-opacity"></div>
+<div class="relative z-10">
+<div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-4xl">medication</span>
+</div>
+<h3 class="text-3xl font-extrabold mb-6 leading-tight tracking-tight">Direct Rx Portal</h3>
+<p class="text-white/80 font-medium leading-relaxed">Refill prescriptions with a single click. VetFlow syncs directly with your clinic's pharmacy for zero-friction care.</p>
+</div>
+<button class="relative z-10 mt-12 bg-white text-primary py-5 rounded-2xl font-extrabold hover:bg-secondary-container hover:text-white transition-all shadow-lg active:scale-95">Request Refill</button>
+</div>
+</div>
+<!-- Secondary Features Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+<div class="glass-card rounded-3xl p-10 hover:bg-white transition-all group border-none shadow-md">
+<div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl">lab_research</span>
+</div>
+<h4 class="text-xl font-extrabold mb-4">Lab Integration</h4>
+<p class="text-sm font-medium text-on-surface-variant leading-relaxed">Direct lab result ingestion with automatic owner notification triggers and trends.</p>
+</div>
+<div class="glass-card rounded-3xl p-10 hover:bg-white transition-all group border-none shadow-md">
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">monitor_heart</span>
+</div>
+<h4 class="text-xl font-extrabold mb-4">Vital Monitoring</h4>
+<p class="text-sm font-medium text-on-surface-variant leading-relaxed">Continuous health tracking via wearable integration for post-op recovery monitoring.</p>
+</div>
+<div class="glass-card rounded-3xl p-10 hover:bg-white transition-all group border-none shadow-md">
+<div class="w-14 h-14 bg-tertiary/10 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-3xl">share_reviews</span>
+</div>
+<h4 class="text-xl font-extrabold mb-4">Client Portal</h4>
+<p class="text-sm font-medium text-on-surface-variant leading-relaxed">Empower owners to manage records and share history with referral specialists.</p>
+</div>
+</div>
+</div>
+</section>
+        <!-- Booking Section -->
+        <section class="px-margin-desktop relative overflow-hidden py-24 bg-gradient-to-b from-[#f0f9f8] to-[#f7f9fb] z-10">
+          <!-- Subtle elegant backdrop layer -->
+          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+            <!-- Left side elegant floaters -->
+            <div class="absolute top-[12%] left-[6%] floater opacity-[0.06] rotate-[12deg] text-primary"><span class="material-symbols-outlined text-4xl">pets</span></div>
+            <div class="absolute top-[35%] left-[8%] floater-drift opacity-[0.05] rotate-[-15deg] text-tertiary"><span class="material-symbols-outlined text-3xl">favorite</span></div>
+            <div class="absolute bottom-[15%] left-[5%] floater-reverse opacity-[0.06] rotate-[25deg] text-secondary"><span class="material-symbols-outlined text-4xl">health_and_safety</span></div>
+
+            <!-- Right side elegant floaters -->
+            <div class="absolute top-[15%] right-[8%] floater-reverse opacity-[0.05] rotate-[-10deg] text-secondary"><span class="material-symbols-outlined text-4xl">pets</span></div>
+            <div class="absolute top-[45%] right-[6%] floater opacity-[0.06] rotate-[20deg] text-primary"><span class="material-symbols-outlined text-4xl">stethoscope</span></div>
+            <div class="absolute bottom-[18%] right-[5%] floater-drift opacity-[0.06] rotate-[-20deg] text-tertiary"><span class="material-symbols-outlined text-4xl">pets</span></div>
+          </div>
+
+          <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-24 items-center relative z-10">
+            <div class="text-left">
+              <span class="text-primary font-extrabold text-xs uppercase tracking-[0.3em] mb-4 block">Self-Service Access</span>
+              <h2 class="text-5xl lg:text-6xl font-extrabold mb-12 tracking-tighter leading-none text-slate-900">Seamless Appointment Booking</h2>
+              <div class="space-y-12">
+                <div class="flex gap-8 group">
+                  <div class="flex-shrink-0 w-16 h-16 rounded-3xl bg-primary/10 text-primary flex items-center justify-center transition-all group-hover:bg-primary group-hover:text-white shadow-sm">
+                    <span class="material-symbols-outlined text-3xl">schedule</span>
+                  </div>
+                  <div>
+                    <h4 class="font-extrabold text-xl mb-3 tracking-tight text-slate-800">Real-Time Availability</h4>
+                    <p class="text-on-surface-variant font-medium leading-relaxed text-slate-600">Browse open slots directly from the clinic's master calendar. No more phone tag or waiting for callbacks.</p>
+                  </div>
+                </div>
+                <div class="flex gap-8 group">
+                  <div class="flex-shrink-0 w-16 h-16 rounded-3xl bg-secondary/10 text-secondary flex items-center justify-center transition-all group-hover:bg-secondary group-hover:text-white shadow-sm">
+                    <span class="material-symbols-outlined text-3xl">notifications_active</span>
+                  </div>
+                  <div>
+                    <h4 class="font-extrabold text-xl mb-3 tracking-tight text-slate-800">Automatic Reminders</h4>
+                    <p class="text-on-surface-variant font-medium leading-relaxed text-slate-600">Multi-channel notifications via SMS, email, and app push to ensure you never miss a critical visit.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative w-full max-w-md mx-auto">
+              <!-- Sleek Minimalist Booking Card -->
+              <div class="bg-white border border-primary/10 rounded-[32px] p-6 sm:p-8 shadow-xl relative z-10 hover:shadow-primary/5 transition-all duration-300 w-full">
+                <div class="text-left mb-6">
+                  <h4 class="text-lg font-black text-slate-800 tracking-tight mb-1">Book an Appointment</h4>
+                  <p class="text-xs font-semibold text-slate-500">Provide details to start scheduling.</p>
+                </div>
+                
+                <div class="text-left space-y-5">
+                  <!-- Pet Name input -->
+                  <div>
+                    <label class="block text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2">Pet Name</label>
+                    <input type="text" placeholder="e.g., Bailey" class="w-full bg-slate-50 border border-slate-200 focus:border-primary/20 rounded-xl text-xs font-bold py-3.5 px-4 focus:ring-4 focus:ring-primary/5 transition-all text-slate-700 outline-none placeholder:text-slate-400 font-sans" />
+                  </div>
+
+                  <!-- Pet Type select -->
+                  <div>
+                    <label class="block text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2.5">Pet Type</label>
+                    <div class="flex gap-2">
+                      <button class="flex-1 py-3 px-4 rounded-xl border border-primary bg-primary/5 text-primary font-black shadow-sm text-xs transition-all cursor-pointer select-none text-center">dog</button>
+                      <button class="flex-1 py-3 px-4 rounded-xl border border-slate-100 bg-white text-slate-600 hover:border-slate-200 text-xs transition-all cursor-pointer select-none text-center">cat</button>
+                      <button class="flex-1 py-3 px-4 rounded-xl border border-slate-100 bg-white text-slate-600 hover:border-slate-200 text-xs transition-all cursor-pointer select-none text-center">bunny</button>
+                    </div>
+                  </div>
+
+                  <!-- Select Service -->
+                  <div>
+                    <label class="block text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2.5">Service Needed</label>
+                    <div class="space-y-3">
+                      <button class="w-full p-4 rounded-2xl border border-primary bg-primary/5 shadow-md shadow-primary/5 scale-[1.01] text-left transition-all duration-300 cursor-pointer select-none flex items-start gap-4 relative overflow-hidden group">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-primary text-white">
+                          <span class="material-symbols-outlined text-xl">health_and_safety</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <span class="block font-extrabold text-xs mb-0.5 text-slate-900">Wellness Exam</span>
+                          <span class="block text-[10px] text-slate-400 leading-normal font-medium font-sans">Routine health check & diagnostics</span>
+                        </div>
+                      </button>
+
+                      <button class="w-full p-4 rounded-2xl border border-slate-100 bg-white text-slate-600 hover:border-slate-200 hover:scale-[1.005] text-left transition-all duration-300 cursor-pointer select-none flex items-start gap-4 relative overflow-hidden group">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-slate-50 text-slate-400 group-hover:bg-slate-100 group-hover:text-slate-600">
+                          <span class="material-symbols-outlined text-xl">vaccines</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <span class="block font-extrabold text-xs mb-0.5 text-slate-700">Vaccination</span>
+                          <span class="block text-[10px] text-slate-400 leading-normal font-medium font-sans">Core vaccines & booster updates</span>
+                        </div>
+                      </button>
+
+                      <button class="w-full p-4 rounded-2xl border border-slate-100 bg-white text-slate-600 hover:border-slate-200 hover:scale-[1.005] text-left transition-all duration-300 cursor-pointer select-none flex items-start gap-4 relative overflow-hidden group">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-slate-50 text-slate-400 group-hover:bg-slate-100 group-hover:text-slate-600">
+                          <span class="material-symbols-outlined text-xl">healing</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <span class="block font-extrabold text-xs mb-0.5 text-slate-700">Urgent Care</span>
+                          <span class="block text-[10px] text-slate-400 leading-normal font-medium font-sans">Same-day illness triage & care</span>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <!-- Confirm CTA -->
+                  <div class="pt-2">
+                    <button class="w-full py-4.5 rounded-2xl font-black text-sm uppercase tracking-wider shadow-lg bg-gradient-to-r from-primary to-primary-container text-white hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-0.5 active:scale-98 transition-all cursor-pointer select-none">
+                      Proceed to Booking ➜
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+<!-- Redesigned Clinic Command Center Section -->
+<section class="px-margin-desktop bg-[#f0f4f4] relative overflow-hidden pt-12">
+<div class="absolute inset-0 bg-pattern-vibrant opacity-[0.04]"></div>
+<div class="max-w-container-max mx-auto relative z-10">
+<div class="flex flex-col lg:flex-row justify-between items-center mb-24 gap-12 text-center lg:text-left">
+<div class="max-w-2xl">
+<span class="text-primary font-extrabold text-xs uppercase tracking-[0.4em] mb-6 block">The OS Architecture</span>
+<h2 class="text-5xl lg:text-7xl font-extrabold mb-8 tracking-tighter leading-[1.1] text-on-surface">Clinic Command Center</h2>
+<p class="text-xl font-medium text-on-surface-variant leading-relaxed max-w-xl">A sophisticated hub engineered for high-precision veterinary management. Control your entire medical ecosystem from a single, high-performance interface.</p>
+</div>
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+<button class="relative bg-white text-primary font-bold px-12 py-6 rounded-2xl hover:bg-primary hover:text-on-primary transition-all flex items-center gap-3 shadow-xl">
+<span class="material-symbols-outlined font-bold">rocket_launch</span>
+                        Explore Command Modules
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+<!-- Inventory -->
+<div class="mission-control-card group bg-white/50 backdrop-blur-md p-10 rounded-[2.5rem] border border-outline-variant/30 flex flex-col items-start relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full transform translate-x-4 -translate-y-4 group-hover:scale-150 transition-transform"></div>
+<div class="w-16 h-16 bg-primary text-on-primary rounded-2xl flex items-center justify-center mb-10 shadow-lg group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl font-variation-settings-fill">inventory_2</span>
+</div>
+<h4 class="font-extrabold text-2xl mb-4 tracking-tight">Inventory Logic</h4>
+<p class="text-sm font-medium text-on-surface-variant leading-relaxed mb-8">Real-time batch tracking with predictive AI for auto-reordering and expiration prevention.</p>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full uppercase tracking-wider">Batch Sync</span>
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full uppercase tracking-wider">Auto-Fill</span>
+</div>
+</div>
+<!-- Billing -->
+<div class="mission-control-card group bg-white/50 backdrop-blur-md p-10 rounded-[2.5rem] border border-outline-variant/30 flex flex-col items-start lg:mt-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full transform translate-x-4 -translate-y-4 group-hover:scale-150 transition-transform"></div>
+<div class="w-16 h-16 bg-secondary text-white rounded-2xl flex items-center justify-center mb-10 shadow-lg group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl font-variation-settings-fill">account_balance_wallet</span>
+</div>
+<h4 class="font-extrabold text-2xl mb-4 tracking-tight">Revenue Stream</h4>
+<p class="text-sm font-medium text-on-surface-variant leading-relaxed mb-8">Integrated payment processing and instant insurance claims with automated financial reporting.</p>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full uppercase tracking-wider">Claims Engine</span>
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full uppercase tracking-wider">FinOps</span>
+</div>
+</div>
+<!-- SOAP Notes -->
+<div class="mission-control-card group bg-white/50 backdrop-blur-md p-10 rounded-[2.5rem] border border-outline-variant/30 flex flex-col items-start relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary/5 rounded-bl-full transform translate-x-4 -translate-y-4 group-hover:scale-150 transition-transform"></div>
+<div class="w-16 h-16 bg-tertiary text-on-primary rounded-2xl flex items-center justify-center mb-10 shadow-lg group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl font-variation-settings-fill">description</span>
+</div>
+<h4 class="font-extrabold text-2xl mb-4 tracking-tight">Clinical SOAP</h4>
+<p class="text-sm font-medium text-on-surface-variant leading-relaxed mb-8">Ambient voice capture and AI-driven clinical summarization for rapid medical record drafting.</p>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full uppercase tracking-wider">Voice AI</span>
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full uppercase tracking-wider">Auto-Tags</span>
+</div>
+</div>
+<!-- Team Analytics -->
+<div class="mission-control-card group bg-white/50 backdrop-blur-md p-10 rounded-[2.5rem] border border-outline-variant/30 flex flex-col items-start lg:mt-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full transform translate-x-4 -translate-y-4 group-hover:scale-150 transition-transform"></div>
+<div class="w-16 h-16 bg-primary text-on-primary rounded-2xl flex items-center justify-center mb-10 shadow-lg group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl font-variation-settings-fill">leaderboard</span>
+</div>
+<h4 class="font-extrabold text-2xl mb-4 tracking-tight">Team Intelligence</h4>
+<p class="text-sm font-medium text-on-surface-variant leading-relaxed mb-8">Smart staff scheduling based on patient volume and real-time performance KPI dashboards.</p>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full uppercase tracking-wider">KPI Hub</span>
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full uppercase tracking-wider">Scheduling</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Revised Professional Footer -->
+<footer class="bg-on-surface text-white relative overflow-hidden pb-12 pt-12">
+<!-- Subtle Animal Motif Overlay -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none grayscale brightness-200" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLv20hStd2kZ7R-oZB29eVztSF5X0vcyrXwB9d5cwzFKQ9XsCO_WsVwGVOLmZzUCAxSwnK02YBCF9tFuWPcQ7o9vWr1Vaiqj9RLm6jniAH0SvCq6WTiGlNo5ocBPV3ewDt0GTk8c3JfA50rEJ7pA5ejz0tPuvbeIWwUOi_MH_M-0Bp-iA9HZfceSSb42c-SSfULl_KVyIwjYIMPJQ_DaD8Y0kX6MC7S04qsfzpv9PjPGBTUpoBJeKKAhcgU'); background-size: cover;"></div>
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-20">
+<!-- Brand Column -->
+<div class="lg:col-span-4 space-y-8">
+<div class="text-3xl font-extrabold text-primary-fixed flex items-center gap-3 tracking-tighter">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+                    VetFlow<span class="text-white opacity-40">OS</span>
+</div>
+<p class="text-lg text-white/60 font-medium leading-relaxed max-w-sm">The digital foundation for modern veterinary practice. Harmonizing clinical excellence with operational precision.</p>
+<div class="flex items-center gap-4">
+<a class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary transition-all group" href="#"><span class="material-symbols-outlined text-white group-hover:scale-110">public</span></a>
+<a class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary transition-all group" href="#"><span class="material-symbols-outlined text-white group-hover:scale-110">alternate_email</span></a>
+<a class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary transition-all group" href="#"><span class="material-symbols-outlined text-white group-hover:scale-110">forum</span></a>
+</div>
+</div>
+<!-- Links Columns -->
+<div class="lg:col-span-2">
+<h5 class="text-sm font-black uppercase tracking-[0.2em] mb-8 text-primary-fixed">Platform</h5>
+<ul class="space-y-4">
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors flex items-center gap-2" href="#">Command Center</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors flex items-center gap-2" href="#">Ambient SOAP</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors flex items-center gap-2" href="#">Patient Vault</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors flex items-center gap-2" href="#">Scheduling</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors flex items-center gap-2" href="#">Pricing</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2">
+<h5 class="text-sm font-black uppercase tracking-[0.2em] mb-8 text-primary-fixed">Resources</h5>
+<ul class="space-y-4">
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Clinical Guides</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">PIMS Integration</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Security Whitepaper</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Support Hub</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">API Docs</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2">
+<h5 class="text-sm font-black uppercase tracking-[0.2em] mb-8 text-primary-fixed">Company</h5>
+<ul class="space-y-4">
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Our Mission</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Careers <span class="ml-1 px-1.5 py-0.5 bg-primary-fixed text-primary text-[8px] rounded-full">HIRING</span></a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Partnerships</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Newsroom</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2">
+<h5 class="text-sm font-black uppercase tracking-[0.2em] mb-8 text-primary-fixed">Legal</h5>
+<ul class="space-y-4">
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Terms of Use</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">GDPR / HIPAA</a></li>
+<li class=""><a class="text-white/50 font-bold text-sm hover:text-white transition-colors" href="#">Cookie Settings</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-white/40 text-[10px] font-bold uppercase tracking-[0.25em]">© 2024 VetFlow Technologies Inc. All Rights Reserved.</div>
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-white/60">System Status: Optimal</span>
+</div>
+<div class="px-6 py-2 rounded-full border border-white/10 bg-white/5 text-[10px] font-black uppercase tracking-widest text-white/80">Made with ❤️ for Pets</div>
+</div>
+</div>
+</div>
+</footer>
+<!-- FAB -->
+<button class="fixed bottom-10 right-10 bg-primary text-on-primary w-20 h-20 rounded-full flex items-center justify-center shadow-[0_12px_48px_-12px_rgba(0,92,85,0.6)] hover:scale-110 hover:-translate-y-2 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-4xl">chat</span>
+<div class="absolute right-full mr-6 bg-white text-on-surface px-6 py-3 rounded-2xl text-sm font-extrabold opacity-0 translate-x-10 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none shadow-2xl border border-outline-variant/10 whitespace-nowrap">
+        Need help? Chat with us
+    </div>
+</button>
+<script class="">
+    // Count-up animation
+    function animateValue(obj, start, end, duration, decimals = 0) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const value = (progress * (end - start) + start).toFixed(decimals);
+
+            // Format large numbers with 'k' or commas if needed
+            let displayValue = value;
+            if (end >= 1000 && end < 1000000 && decimals === 0) {
+                displayValue = (value / 1000).toFixed(0) + 'k+';
+            } else if (end >= 1000000) {
+                 // handled by static 'M' in HTML but let's keep it simple
+            }
+
+            obj.innerHTML = displayValue;
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    const observerOptions = {
+        threshold: 0.5
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counters = entry.target.querySelectorAll('[data-count]');
+                counters.forEach(counter => {
+                    const targetValue = parseFloat(counter.getAttribute('data-count'));
+                    const decimals = parseInt(counter.getAttribute('data-decimals') || '0');
+                    animateValue(counter, 0, targetValue, 2000, decimals);
+                });
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    const metricsBar = document.querySelector('[data-count]').closest('.bg-primary');
+    if (metricsBar) counterObserver.observe(metricsBar);
+
+    // Appointment button interaction
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            if (this.innerText.includes('Confirm Appointment')) {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<span class="material-symbols-outlined animate-spin text-xl">sync</span> Processing...';
+                this.disabled = true;
+                setTimeout(() => {
+                    this.innerHTML = '<span class="material-symbols-outlined text-xl">check_circle</span> Confirmed!';
+                    this.classList.remove('bg-primary');
+                    this.classList.add('bg-tertiary');
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.classList.remove('bg-tertiary');
+                        this.classList.add('bg-primary');
+                        this.disabled = false;
+                    }, 2000);
+                }, 1500);
+            }
+        });
+    });
+</script>
+</body>
+</html>

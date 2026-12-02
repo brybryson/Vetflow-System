@@ -227,4 +227,4 @@ See `.agents/AGENTS.md` and `VETFLOW_SCOPE_AND_TECHSTACK.md` for the full standa
 
 ## 📜 License & Ownership
 
-VetFlow is an independent, personally-owned project. All code and design assets are the author's own. Third-party libraries retain their respective licenses.
+VetFlow is released under the **MIT License** — see [LICENSE](./LICENSE). VetFlow is an independent, personally-owned project; all code and original design assets are the author's own. Third-party libraries retain their respective licenses.

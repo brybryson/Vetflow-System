@@ -1,0 +1,13 @@
+# Playwright screenshot capture — ignore generated output, keep scripts.
+
+# Timestamped screenshot folders created by the specs
+landing/*/
+staff/*/
+
+# Playwright temp / reports
+results/
+test-results/
+playwright-report/
+
+# deps
+node_modules/

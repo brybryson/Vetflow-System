@@ -72,12 +72,31 @@ Client routes live under `(client)`, public under `(public)`, staff under `staff
 Vetflow_v2/
 ├── vetflow_api/      # Headless backend (Next.js Route Handlers + Prisma + PostgreSQL)
 ├── vetflow_ui/       # Client-facing web app (Next.js App Router + Tailwind v4 + shadcn)
+├── playwright/       # Playwright screenshot capture (scripts committed, results ignored)
 ├── drafts/           # Static HTML design mockups (landing, booking modals, schedule)
 ├── client-*.html     # Standalone HTML prototypes
 └── .agents/AGENTS.md # Project standards (routing, SEO, UI rules)
 ```
 
-Two independent Git repositories (`vetflow_api/.git`, `vetflow_ui/.git`) — a **polyrepo-by-folder** setup rather than a formal monorepo tool.
+The two apps now live in **one unified Git repository** (`Vetflow`). The `playwright/` folder holds UI screenshot scripts; its generated timestamped result folders are gitignored.
+
+### 2.1 Screenshot Capture (`playwright/`)
+
+Playwright is used to capture the UI into **timestamped folders** per group:
+
+```
+playwright/
+├── playwright.config.ts     # committed
+├── package.json             # committed (@playwright/test)
+├── landing/landing.spec.ts  # committed script
+├── staff/staff.spec.ts      # committed script
+└── utils/timestamp.ts       # committed helper
+# Generated (gitignored):
+#   playwright/landing/10-41PM - 12Dec2026/landing-full.jpg
+#   playwright/staff/10-41PM - 12Dec2026/staff-login-full.jpg
+```
+
+Run: `cd playwright && npm install && npx playwright install chromium`, start the UI (`cd vetflow_ui && npm run dev`), then `npm run capture`. Scripts are version-controlled; generated results are not.
 
 ---
 

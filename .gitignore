@@ -11,6 +11,13 @@ node_modules/
 # testing
 coverage/
 
+# playwright generated output (scripts are committed; results are not)
+playwright/results/
+playwright/test-results/
+playwright/playwright-report/
+playwright/landing/*/
+playwright/staff/*/
+
 # next.js
 .next/
 out/

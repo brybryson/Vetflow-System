@@ -1,0 +1,15 @@
+{
+  "name": "vetflow-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright screenshot capture for VetFlow UI interfaces",
+  "scripts": {
+    "capture": "playwright test",
+    "capture:landing": "playwright test landing",
+    "capture:staff": "playwright test staff",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

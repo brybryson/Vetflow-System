@@ -32,6 +32,8 @@ A cloud-based operating system for modern veterinary practice. It unifies:
 | Medical Records (SOAP) | Clinical notes, vaccination/allergy records | ⏳ Planned |
 | Multi-branch Management | Branch-scoped inventory, staff, reporting | ⏳ Planned |
 | Notifications | SMS / email / push reminders | ⏳ Planned |
+| **Telegram Notifications** | Billing, reports & low-stock alerts pushed to owner + staff Telegram chats | ⏳ Planned |
+| **AI Workflow Assistant** | AI drafted SOAP notes, visit summaries, billing/report narration | ⏳ Planned |
 | User & Pet API | CRUD endpoints backed by PostgreSQL | 🟡 Partial (API) |
 
 > ✅ = implemented in the `vetflow_ui` front-end (currently driven by mock data)
@@ -208,5 +210,6 @@ To complete the multi-branch POS/inventory vision, the following are not yet pre
 - **Backend:** auth (JWT/session), RBAC middleware, branch/tenant model, full REST/CRUD for pets, appointments, inventory items, batches, transactions, invoices; Zod validation; rate limiting; migrations.
 - **Database models:** `Branch`, `Appointment`, `Service`, `Staff`, `InventoryItem`, `StockBatch`, `Sale/Invoice`, `Payment`, `MedicalRecord`, `Notification`.
 - **Frontend:** staff dashboard route, POS/checkout screen, inventory tables, branch switcher, charts (Chart.js/Recharts), React Hook Form + Zod, TanStack Query for server state, auth context.
+- **AI + Notifications:** an AI service layer (summaries, SOAP drafts, report narration) and a **Telegram Bot** integration (Bot Token API) that pushes billing confirmations, daily/period reports, and low-stock/out-of-stock alerts to the **owner and employees** per branch, with opt-in chat mapping and queue/retry for delivery.
 - **Infra:** unified monorepo tooling (pnpm/Turborepo), shared types package, CI, deployment (Vercel + managed Postgres).
 ```
